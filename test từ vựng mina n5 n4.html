@@ -1,0 +1,3297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLPT Vocabulary Quiz (Bài 1 - 50)</title>
+
+<style>
+:root {
+    --primary: #2d3436;
+    --accent: #d63031;
+    --success: #00b894;
+    --bg: #f4f4f4;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    background: var(--bg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 740px;
+    background: white;
+    padding: 35px;
+    border: 1px solid #000;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 1.15rem;
+}
+
+/* --- MÀN HÌNH CÀI ĐẶT / CHỌN BÀI --- */
+.setup-section {
+    margin-bottom: 22px;
+}
+
+.setup-label {
+    font-weight: bold;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.small-btn {
+    padding: 4px 9px;
+    font-size: 0.85rem;
+    font-family: "Times New Roman", Times, serif;
+    cursor: pointer;
+    border: 1px solid #333;
+    background: #fff;
+    font-weight: bold;
+}
+
+.small-btn:hover {
+    background: #eee;
+}
+
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+}
+
+.lesson-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 4px;
+    border: 1px solid #bbb;
+    background: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.92rem;
+    user-select: none;
+    transition: all 0.15s;
+}
+
+.lesson-item .word-count-sub {
+    font-size: 0.72rem;
+    font-weight: normal;
+    color: #666;
+    margin-top: 2px;
+}
+
+.lesson-item:hover {
+    border-color: #000;
+}
+
+.lesson-item.selected {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.lesson-item.selected .word-count-sub {
+    color: #dfe6e9;
+}
+
+.count-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.count-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px;
+    border: 1px solid #333;
+    background: #fff;
+    cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.count-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.setup-toggles {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 12px 15px;
+    background: #f9f9f9;
+    border: 1px dashed #999;
+    font-size: 1rem;
+}
+
+.start-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: #fff;
+    border: 2px solid #000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+.start-btn:hover {
+    background: #000;
+}
+
+/* --- CONTROLS TRONG QUIZ --- */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.toggles-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mode-badge {
+    background: #eee;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.lesson-tag {
+    background: #2d3436;
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 19px;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 20px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 13px;
+    width: 13px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(19px);
+}
+
+.timer-bar {
+    width: 100%;
+    height: 4px;
+    background: #eee;
+    margin-bottom: 20px;
+}
+
+#timer-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 100%;
+}
+
+.instruction {
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+    border-left: 5px solid var(--accent);
+    padding-left: 10px;
+    color: #333;
+}
+
+.target-word {
+    text-align: center;
+    display: block;
+    margin: 25px 0 30px 0;
+    font-weight: bold;
+    color: #1a1a1a;
+    line-height: 1.4;
+}
+
+.target-word.jp-prompt {
+    font-family: "MS Mincho", "Sawarabi Mincho", serif;
+    font-size: 3rem;
+}
+
+.target-word.jp-prompt .hira-sub {
+    display: block;
+    font-size: 1.4rem;
+    color: #555;
+    font-weight: normal;
+    margin-top: 4px;
+}
+
+.target-word.vn-prompt {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 2.1rem;
+    padding: 15px 10px;
+    background: #fafafa;
+    border: 1px dashed #ccc;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.option {
+    padding: 14px 15px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    min-height: 62px;
+    font-family: "Times New Roman", Times, serif;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    transition: background 0.15s;
+}
+
+.option.jp-font {
+    font-family: "MS Mincho", "Sawarabi Mincho", serif;
+    font-size: 1.25rem;
+}
+
+.option:hover {
+    background: #f1f1f1;
+    border-color: #000;
+}
+
+.option::before {
+    content: attr(data-index);
+    margin-right: 12px;
+    border: 1px solid #333;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: bold;
+    flex-shrink: 0;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.jp-opt-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.jp-opt-hira {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.correct {
+    background: #e8f5e9 !important;
+    border: 2px solid var(--success) !important;
+    color: var(--success);
+    font-weight: bold;
+}
+
+.correct .jp-opt-hira {
+    color: var(--success);
+}
+
+.wrong {
+    background: #ffebee !important;
+    border: 2px solid var(--accent) !important;
+    color: var(--accent);
+}
+
+.feedback {
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px dashed #000;
+    display: none;
+    text-align: center;
+    background: #fffdf0;
+}
+
+.ans-detail {
+    font-size: 1.4rem;
+    color: var(--accent);
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+#result-screen {
+    display: none;
+    text-align: center;
+}
+
+.score-box {
+    font-size: 4.2rem;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.result-btn {
+    padding: 14px 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.05rem;
+    width: 100%;
+    max-width: 360px;
+    background: white;
+    border: 2px solid #222;
+}
+
+.result-btn:hover {
+    background: #f1f1f1;
+}
+
+#retry-wrong-btn {
+    background: #2d3436;
+    color: white;
+}
+
+#retry-wrong-btn:hover {
+    background: #555;
+}
+
+@media (max-width: 600px) {
+    .container { padding: 18px; }
+    .lesson-grid { grid-template-columns: repeat(3, 1fr); }
+    .target-word.jp-prompt { font-size: 2.3rem; }
+    .target-word.vn-prompt { font-size: 1.7rem; }
+    .options-grid { grid-template-columns: 1fr; gap: 10px; }
+    .option { padding: 12px; font-size: 1.05rem; min-height: 52px; }
+    .score-box { font-size: 3.2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ==================== 1. MÀN HÌNH CHỌN BÀI ==================== -->
+    <div id="setup-screen">
+        <div class="header">
+            <span>JLPT 語彙テスト (第1課 ～ 第50課)</span>
+            <span id="selected-info" style="font-size:0.9rem;color:#d63031;">Đã chọn: 1 bài</span>
+        </div>
+
+        <div class="setup-section">
+            <div class="setup-label">
+                <span>1. Chọn bài học (1 – 50):</span>
+                <div class="quick-actions">
+                    <button type="button" class="small-btn" onclick="selectRangeLessons(1, 25)">N5 (1-25)</button>
+                    <button type="button" class="small-btn" onclick="selectRangeLessons(26, 50)">N4 (26-50)</button>
+                    <button type="button" class="small-btn" onclick="selectRangeLessons(1, 50)">Tất cả (All)</button>
+                    <button type="button" class="small-btn" onclick="clearAllLessons()">Bỏ chọn</button>
+                </div>
+            </div>
+            <div class="lesson-grid" id="lesson-grid"></div>
+        </div>
+
+        <div class="setup-section">
+            <div class="setup-label">
+                <span>2. Số lượng câu hỏi:</span>
+            </div>
+            <div class="count-options" id="count-options">
+                <button type="button" class="count-btn active" data-count="30" onclick="selectCount(30, this)">30 câu</button>
+                <button type="button" class="count-btn" data-count="50" onclick="selectCount(50, this)">50 câu</button>
+                <button type="button" class="count-btn" data-count="100" onclick="selectCount(100, this)">100 câu</button>
+                <button type="button" class="count-btn" data-count="0" onclick="selectCount(0, this)">Tất cả từ đã chọn</button>
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <div class="setup-toggles">
+                <div>
+                    Trộn ngẫu nhiên câu hỏi:
+                    <label class="switch">
+                        <input type="checkbox" id="shuffle-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div>
+                    Hiệu ứng âm thanh:
+                    <label class="switch">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="start-btn" onclick="startQuiz()">BẮT ĐẦU LÀM BÀI</button>
+    </div>
+
+    <!-- ==================== 2. MÀN HÌNH LÀM BÀI ==================== -->
+    <div id="quiz-ui" style="display:none;">
+
+        <div class="header">
+            <span id="quiz-title">第1課 語彙</span>
+            <div>
+                <span id="q-counter" style="margin-right:10px;">0 / 0</span>
+                <button type="button" class="small-btn" onclick="backToSetup()">Đổi bài</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div style="display:flex;gap:6px;align-items:center;">
+                <span class="lesson-tag" id="current-lesson-tag">Bài 1</span>
+                <span class="mode-badge" id="q-type-badge">Nhật → Việt</span>
+            </div>
+            <div class="toggles-wrap">
+                <div>
+                    Âm thanh:
+                    <label class="switch">
+                        <input type="checkbox" id="quiz-sound-sync" checked onchange="syncSound(this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="timer-bar">
+            <div id="timer-fill"></div>
+        </div>
+
+        <div class="instruction" id="q-instruction">...</div>
+
+        <div class="target-word" id="display-word">...</div>
+
+        <div class="options-grid" id="options-box"></div>
+
+        <div id="feedback" class="feedback">
+            <div id="status-text" style="font-size:1.2rem;font-weight:bold;"></div>
+            <div id="correct-info" style="font-size:1.35rem;margin:8px 0;font-family:'MS Mincho',serif;font-weight:bold;"></div>
+            <div class="ans-detail" id="vn-mean"></div>
+        </div>
+
+    </div>
+
+    <!-- ==================== 3. MÀN HÌNH KẾT QUẢ ==================== -->
+    <div id="result-screen">
+
+        <h2 id="result-title">【試験終了】 KẾT QUẢ</h2>
+
+        <div class="score-box" id="final-score">0 / 0</div>
+
+        <div id="result-summary" style="font-size:1.15rem;line-height:2;margin-bottom:25px;"></div>
+
+        <div id="result-actions" style="display:flex;flex-direction:column;gap:12px;align-items:center;">
+
+            <button id="retry-wrong-btn" class="result-btn" onclick="startReview()" style="display:none;">
+                LÀM LẠI CÂU SAI
+            </button>
+
+            <button class="result-btn" onclick="startQuiz()">
+                LÀM ĐỀ MỚI (CÙNG CÀI ĐẶT)
+            </button>
+
+            <button class="result-btn" onclick="backToSetup()" style="border-color:#888;color:#444;">
+                QUAY LẠI CHỌN BÀI KHÁC
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// ==================================================
+// 0. HIỆU ỨNG ÂM THANH (WEB AUDIO API)
+// ==================================================
+let audioCtx = null;
+
+function syncSound(val) {
+    document.getElementById('sound-toggle').checked = val;
+    document.getElementById('quiz-sound-sync').checked = val;
+}
+
+function playSound(type) {
+    const soundEnabled = document.getElementById('sound-toggle').checked;
+    if (!soundEnabled) return;
+
+    try {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+
+        if (type === "correct") {
+            const notes = [880, 1108.73];
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, now + i * 0.11);
+
+                gain.gain.setValueAtTime(0.001, now + i * 0.11);
+                gain.gain.exponentialRampToValueAtTime(0.25, now + i * 0.11 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now + i * 0.11);
+                osc.stop(now + i * 0.11 + 0.36);
+            });
+        } else if (type === "wrong") {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.linearRampToValueAtTime(130, now + 0.28);
+
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.31);
+        }
+    } catch (e) {}
+}
+
+// ==================================================
+// 1. CƠ SỞ DỮ LIỆU TỪ VỰNG (BÀI 1 -> BÀI 50)
+// ==================================================
+const LESSONS_DATA = {
+1: `私	わたし	Tôi
+私たち	わたしたち	Chúng tôi, chúng ta
+あなた	あなた	Anh/chị, ông/bà, bạn
+あの人	あのひと	Người kia, người đó
+あの方	あのかた	Vị kia (kính ngữ của あの人)
+皆さん	みなさん	Các anh chị, các ông bà, mọi người
+～さん	～さん	Anh ~, chị ~, ông ~, bà ~
+～ちゃん	～ちゃん	Bé ~ (hậu tố thân mật cho trẻ em)
+～君	～くん	Cậu ~, em ~ (hậu tố cho bé trai/nam giới trẻ)
+～人	～じん	Người (nước) ~
+先生	せんせい	Thầy/cô giáo (không dùng khi nói về nghề mình)
+教師	きょうし	Giáo viên
+学生	がくせい	Học sinh, sinh viên
+会社員	かいしゃいん	Nhân viên công ty
+社員	しゃいん	Nhân viên của công ty ~
+銀行員	ぎんこういん	Nhân viên ngân hàng
+医者	いしゃ	Bác sĩ
+研究者	けんきゅうしゃ	Nhà nghiên cứu
+エンジニア	エンジニア	Kỹ sư
+大学	だいがく	Trường đại học
+病院	びょういん	Bệnh viện
+電気	でんき	Điện, đèn điện
+だれ	だれ	Ai
+どなた	どなた	Vị nào (kính ngữ của だれ)
+～歳	～さい	~ tuổi
+何歳	なんさい	Mấy tuổi, bao nhiêu tuổi
+おいくつ	おいくつ	Bao nhiêu tuổi (kính ngữ của 何歳)
+はい	はい	Vâng, dạ
+いいえ	いいえ	Không
+失礼ですが	しつれいですが	Xin lỗi, nhưng...
+お名前は？	おなまえは？	Tên anh/chị là gì ạ?
+初めまして	はじめまして	Rất hân hạnh được làm quen
+どうぞよろしく	どうぞよろしく	Rất mong được sự giúp đỡ của anh/chị
+こちらは～さんです	こちらは～さんです	Đây là anh/chị/ông/bà ~
+～から来ました	～からきました	Tôi đến từ ~`,
+
+2: `これ	これ	Cái này, đây (vật ở gần người nói)
+それ	それ	Cái đó, đó (vật ở gần người nghe)
+あれ	あれ	Cái kia, kia (vật ở xa cả hai)
+この～	この～	~ này
+その～	その～	~ đó
+あの～	あの～	~ kia
+本	ほん	Sách
+辞書	じしょ	Từ điển
+雑誌	ざっし	Tạp chí
+新聞	しんぶん	Báo
+ノート	ノート	Vở
+手帳	てちょう	Sổ tay
+名刺	めいし	Danh thiếp
+カード	カード	Thẻ, cạc
+テレホンカード	テレホンカード	Thẻ điện thoại
+鉛筆	えんぴつ	Bút chì
+ボールペン	ボールペン	Bút bi
+シャープペンシル	シャープペンシル	Bút chì kim
+かぎ	かぎ	Chìa khóa
+時計	とけい	Đồng hồ
+傘	かさ	Ô, dù
+かばん	かばん	Cặp sách, túi xách
+テレビ	テレビ	Ti vi
+ラジオ	ラジオ	Đài radio
+カメラ	カメラ	Máy ảnh
+コンピューター	コンピューター	Máy vi tính
+自動車	じどうしゃ	Ô tô, xe hơi
+机	つくえ	Bàn
+いす	いす	Ghế
+チョコレート	チョコレート	Sô-cô-la
+コーヒー	コーヒー	Cà phê
+英語	えいご	Tiếng Anh
+日本語	にほんご	Tiếng Nhật
+～語	～ご	Tiếng ~
+何	なん	Cái gì
+そう	そう	Đúng vậy
+違います	ちがいます	Không phải, sai rồi
+そうですか	そうですか	Thế à, vậy à
+あのう	あのう	À, ừm... (thán từ ngập ngừng)
+ほんの気持ちです	ほんのきもちです	Đây là chút lòng thành của tôi
+どうぞ	どうぞ	Xin mời
+どうも	どうも	Cảm ơn
+どうもありがとうございます	どうもありがとうございます	Xin chân thành cảm ơn
+これからお世話になります	これからおせわになります	Từ nay tôi rất mong nhận được sự giúp đỡ
+こちらこそよろしく	こちらこそよろしく	Chính tôi mới là người mong được giúp đỡ`,
+
+3: `ここ	ここ	Chỗ này, đây
+そこ	そこ	Chỗ đó, đó
+あそこ	あそこ	Chỗ kia, kia
+どこ	どこ	Chỗ nào, ở đâu
+こちら	こちら	Phía này, đằng này (lịch sự của ここ)
+そちら	そちら	Phía đó, đằng đó (lịch sự của そこ)
+あちら	あちら	Phía kia, đằng kia (lịch sự của あそこ)
+どちら	どちら	Phía nào, ở đâu (lịch sự của どこ)
+教室	きょうしつ	Lớp học, phòng học
+食堂	しょくどう	Nhà ăn, căng-tin
+事務所	じむしょ	Văn phòng
+会議室	かいぎしつ	Phòng họp
+受付	うけつけ	Quầy lễ tân, thường trực
+ロビー	ロビー	Hành lang, đại sảnh
+部屋	へや	Căn phòng
+トイレ	トイレ	Nhà vệ sinh
+お手洗い	おてあらい	Nhà vệ sinh (cách nói lịch sự)
+階段	かいだん	Cầu thang
+エレベーター	エレベーター	Thang máy
+エスカレーター	エスカレーター	Thang cuốn
+お国	おくに	Đất nước (của anh/chị)
+会社	かいしゃ	Công ty
+うち	うち	Nhà
+電話	でんわ	Điện thoại
+靴	くつ	Giày
+ネクタイ	ネクタイ	Cà vạt
+ワイン	ワイン	Rượu vang
+たばこ	たばこ	Thuốc lá
+売り場	うりば	Quầy bán (trong bách hóa)
+地下	ちか	Tầng hầm, dưới mặt đất
+～階	～かい	Tầng thứ ~
+何階	なんがい	Tầng mấy
+～円	～えん	~ yên
+いくら	いくら	Bao nhiêu tiền
+百	ひゃく	Trăm
+千	せん	Nghìn
+万	まん	Vạn (mười nghìn)
+すみません	すみません	Xin lỗi
+～でございます	～でございます	Là ~ (lịch sự của です)
+見せてください	みせてください	Cho tôi xem ~
+じゃ	じゃ	Thế thì, vậy thì
+～をください	～をください	Cho tôi ~`,
+
+4: `起きます	おきます	Thức dậy
+寝ます	ねます	Ngủ, đi ngủ
+働きます	はたらきます	Làm việc
+休みます	やすみます	Nghỉ ngơi
+勉強します	べんきょうします	Học
+終わります	おわります	Kết thúc, xong
+デパート	デパート	Bách hóa
+銀行	ぎんこう	Ngân hàng
+郵便局	ゆうびんきょく	Bưu điện
+図書館	としょかん	Thư viện
+美術館	びじゅつかん	Bảo tàng mỹ thuật
+今	いま	Bây giờ
+～時	～じ	~ giờ
+～分	～ふん	~ phút
+半	はん	Rưỡi, một nửa
+何時	なんじ	Mấy giờ
+何分	なんぷん	Mấy phút
+午前	ごぜん	Sáng (trước 12 giờ trưa)
+午後	ごご	Chiều (sau 12 giờ trưa)
+朝	あさ	Buổi sáng
+昼	ひる	Buổi trưa, ban ngày
+晩	ばん	Buổi tối
+夜	よる	Buổi tối, ban đêm
+おととい	おととい	Hôm kia
+きのう	きのう	Hôm qua
+きょう	きょう	Hôm nay
+あした	あした	Ngày mai
+あさって	あさって	Ngày kia
+けさ	けさ	Sáng nay
+今晩	こんばん	Tối nay
+休み	やすみ	Nghỉ, ngày nghỉ
+昼休み	ひるやすみ	Nghỉ trưa
+毎朝	まいあさ	Mỗi sáng, hàng sáng
+毎晩	まいばん	Mỗi tối, hàng tối
+毎日	まいにち	Mỗi ngày, hàng ngày
+月曜日	げつようび	Thứ hai
+火曜日	かようび	Thứ ba
+水曜日	すいようび	Thứ tư
+木曜日	もくようび	Thứ năm
+金曜日	きんようび	Thứ sáu
+土曜日	どようび	Thứ bảy
+日曜日	にちようび	Chủ nhật
+何曜日	なんようび	Thứ mấy
+番号	ばんごう	Số (điện thoại, phòng...)
+何番	なんばん	Số mấy
+～から	～から	Từ ~
+～まで	～まで	Đến ~
+～と～	～と～	~ và ~
+そちら	そちら	Bên anh/chị, chỗ anh/chị
+大変ですね	たいへんですね	Vất vả nhỉ / Căng nhỉ
+えーと	えーと	Ừm, để xem...
+お願いします	おねがいします	Nhờ anh/chị / Xin vui lòng
+かしこまりました	かしこまりました	Tôi hiểu rồi ạ (lịch sự)
+お問い合わせの番号	おといあわせのばんごう	Số điện thoại quý khách muốn hỏi
+どうもありがとうございました	どうもありがとうございました	Xin chân thành cảm ơn`,
+
+5: `行きます	いきます	Đi
+来ます	きます	Đến
+帰ります	かえります	Về
+学校	がっこう	Trường học
+スーパー	スーパー	Siêu thị
+駅	えき	Nhà ga
+飛行機	ひこうき	Máy bay
+船	ふね	Thuyền, tàu thủy
+電車	でんしゃ	Tàu điện
+地下鉄	ちかてつ	Tàu điện ngầm
+新幹線	しんかんせん	Tàu siêu tốc Shinkansen
+バス	バス	Xe buýt
+タクシー	タクシー	Xe taxi
+自転車	じてんしゃ	Xe đạp
+歩いて	あるいて	Đi bộ
+人	ひと	Người
+友達	ともだち	Bạn, bạn bè
+彼	かれ	Anh ấy, bạn trai
+彼女	かのじょ	Cô ấy, bạn gái
+家族	かぞく	Gia đình
+一人で	ひとりで	Một mình
+先週	せんしゅう	Tuần trước
+今週	こんしゅう	Tuần này
+来週	らいしゅう	Tuần sau
+先月	せんげつ	Tháng trước
+今月	こんげつ	Tháng này
+来月	らいげつ	Tháng sau
+去年	きょねん	Năm ngoái
+今年	ことし	Năm nay
+来年	らいねん	Năm sau
+～月	～がつ	Tháng ~
+何月	なんがつ	Tháng mấy
+一日	ついたち	Ngày mùng 1
+二日	ふつか	Ngày mùng 2, 2 ngày
+三日	みっか	Ngày mùng 3, 3 ngày
+四日	よっか	Ngày mùng 4, 4 ngày
+五日	いつか	Ngày mùng 5, 5 ngày
+六日	むいか	Ngày mùng 6, 6 ngày
+七日	なのか	Ngày mùng 7, 7 ngày
+八日	ようか	Ngày mùng 8, 8 ngày
+九日	ここのか	Ngày mùng 9, 9 ngày
+十日	とおか	Ngày mùng 10, 10 ngày
+十四日	じゅうよっか	Ngày 14, 14 ngày
+二十日	はつか	Ngày 20, 20 ngày
+二十四日	にじゅうよっか	Ngày 24, 24 ngày
+～日	～にち	Ngày ~, ~ ngày
+何日	なんにち	Ngày mấy, bao nhiêu ngày
+いつ	いつ	Bao giờ, khi nào
+誕生日	たんじょうび	Sinh nhật
+普通	ふつう	Tàu thường (dừng ở mọi ga)
+急行	きゅうこう	Tàu tốc hành
+特急	とっきゅう	Tàu tốc hành đặc biệt
+次の	つぎの	Tiếp theo
+どういたしまして	どういたしまして	Không có gì
+～番線	～ばんせん	Sân ga số ~`,
+
+6: `食べます	たべます	Ăn
+飲みます	のみます	Uống
+吸います	すいます	Hút [たばこを]
+見ます	みます	Xem, nhìn, trông
+聞きます	ききます	Nghe
+読みます	よみます	Đọc
+書きます	かきます	Viết, vẽ
+買います	かいます	Mua
+撮ります	とります	Chụp [写真を]
+します	します	Làm
+会います	あいます	Gặp [友達に]
+ごはん	ごはん	Cơm, bữa ăn
+朝ごはん	あさごはん	Bữa sáng
+昼ごはん	ひるごはん	Bữa trưa
+晩ごはん	ばんごはん	Bữa tối
+パン	パン	Bánh mì
+卵	たまご	Trứng
+肉	にく	Thịt
+魚	さかな	Cá
+野菜	やさい	Rau
+果物	くだもの	Hoa quả, trái cây
+水	みず	Nước
+お茶	おちゃ	Trà, nước chè
+紅茶	こうちゃ	Trà đen, hồng trà
+牛乳	ぎゅうにゅう	Sữa bò
+ジュース	ジュース	Nước hoa quả, nước ngọt
+ビール	ビール	Bia
+お酒	おさけ	Rượu, rượu sake
+ビデオ	ビデオ	Băng video, đầu video
+映画	えいが	Phim, điện ảnh
+CD	CD	Đĩa CD
+手紙	てがみ	Thư
+レポート	レポート	Báo cáo
+写真	しゃしん	Ảnh
+店	みせ	Cửa hàng, tiệm
+レストラン	レストラン	Nhà hàng
+庭	にわ	Vườn
+宿題	しゅくだい	Bài tập về nhà
+テニス	テニス	Quần vợt (Tennis)
+サッカー	サッカー	Bóng đá
+お花見	おはなみ	Ngắm hoa anh đào
+何	なに	Cái gì
+いっしょに	いっしょに	Cùng, cùng nhau
+ちょっと	ちょっと	Một chút
+いつも	いつも	Luôn luôn, lúc nào cũng
+時々	ときどき	Thỉnh thoảng
+それから	それから	Sau đó, tiếp theo
+ええ	ええ	Vâng, ừ
+いいですね	いいですね	Được đấy nhỉ / Hay quá nhỉ
+わかりました	わかりました	Tôi hiểu rồi
+何ですか	なんですか	Có gì thế? / Gì vậy ạ?
+じゃ、またあした	じゃ、またあした	Hẹn gặp lại ngày mai`,
+
+7: `切ります	きります	Cắt
+送ります	おくります	Gửi
+あげます	あげます	Cho, tặng
+もらいます	もらいます	Nhận
+貸します	かします	Cho mượn, cho vay
+借ります	かります	Mượn, vay
+教えます	おしえます	Dạy, chỉ bảo
+習います	ならいます	Học (từ ai đó)
+かけます	かけます	Gọi [電話を]
+手	て	Tay
+はし	はし	Đũa
+スプーン	スプーン	Thìa
+ナイフ	ナイフ	Dao
+フォーク	フォーク	Dĩa, nĩa
+はさみ	はさみ	Kéo
+ファクス	ファクス	Máy fax
+ワープロ	ワープロ	Máy đánh chữ
+パソコン	パソコン	Máy tính cá nhân
+パンチ	パンチ	Cái đục lỗ giấy
+ホッチキス	ホッチキス	Cái dập ghim
+セロテープ	セロテープ	Băng dính
+消しゴム	けしゴム	Tẩy, gôm
+紙	かみ	Giấy
+花	はな	Hoa
+シャツ	シャツ	Áo sơ mi
+プレゼント	プレゼント	Quà tặng
+荷物	にもつ	Hành lý, đồ đạc
+お金	おかね	Tiền
+切符	きっぷ	Vé
+クリスマス	クリスマス	Giáng sinh
+父	ちち	Bố (của mình)
+母	はは	Mẹ (của mình)
+お父さん	おとうさん	Bố (của người khác)
+お母さん	おかあさん	Mẹ (của người khác)
+もう	もう	Đã, rồi
+まだ	まだ	Vẫn, chưa
+これから	これから	Từ bây giờ, sau đây
+素敵ですね	すてきですね	Đẹp quá nhỉ / Hay quá nhỉ
+ごめんください	ごめんください	Xin lỗi, có ai ở nhà không ạ?
+いらっしゃい	いらっしゃい	Hoan nghênh anh/chị đã đến chơi
+どうぞお上がりください	どうぞおあがりください	Mời anh/chị vào nhà
+失礼します	しつれいします	Tôi xin phép
+いかがですか	いかがですか	Anh/chị dùng ~ có được không ạ?
+いただきます	いただきます	Xin mời / Tôi xin phép dùng bữa
+旅行	りょこう	Du lịch
+お土産	おみやげ	Quà lưu niệm`,
+
+8: `ハンサム	ハンサム	Đẹp trai
+きれい	きれい	Đẹp, sạch sẽ
+静か	しずか	Yên tĩnh
+にぎやか	にぎやか	Náo nhiệt, nhộn nhịp
+有名	ゆうめい	Nổi tiếng
+親切	しんせつ	Tốt bụng, thân thiện
+元気	げんき	Khỏe mạnh
+暇	ひま	Rảnh rỗi
+便利	べんり	Tiện lợi
+すてき	すてき	Đẹp, tuyệt vời
+大きい	おおきい	To, lớn
+小さい	ちいさい	Nhỏ, bé
+新しい	あたらしい	Mới
+古い	ふるい	Cũ
+いい	いい	Tốt
+悪い	わるい	Xấu, tồi
+暑い	あつい	Nóng (thời tiết)
+寒い	さむい	Lạnh (thời tiết)
+冷たい	つめたい	Lạnh, buốt (đồ vật, cảm giác)
+難しい	むずかしい	Khó
+易しい	やさしい	Dễ
+高い	たかい	Cao, đắt
+安い	やすい	Rẻ
+低い	ひくい	Thấp
+おもしろい	おもしろい	Thú vị, hay
+おいしい	おいしい	Ngon
+忙しい	いそがしい	Bận rộn
+楽しい	たのしい	Vui vẻ
+白い	しろい	Trắng
+黒い	くろい	Đen
+赤い	あかい	Đỏ
+青い	あおい	Xanh
+桜	さくら	Hoa anh đào
+山	やま	Núi
+町	まち	Thị trấn, thành phố
+食べ物	たべもの	Đồ ăn
+車	くるま	Ô tô, xe hơi
+所	ところ	Nơi, chỗ
+寮	りょう	Ký túc xá
+勉強	べんきょう	Việc học
+生活	せいかつ	Cuộc sống, sinh hoạt
+お仕事	おしごと	Công việc
+どう	どう	Thế nào
+どんな～	どんな～	~ như thế nào
+どれ	どれ	Cái nào
+とても	とても	Rất
+あまり	あまり	Không ~ lắm (đi với phủ định)
+そして	そして	Và, thêm vào đó
+～が、～	～が、～	~ nhưng ~
+お元気ですか	おげんきですか	Anh/chị có khỏe không?
+そうですね	そうですね	Đúng thế nhỉ / Để tôi xem...
+日本の生活に慣れましたか	にほんのせいかつになれましたか	Anh/chị đã quen với cuộc sống ở Nhật chưa?
+もう一杯いかがですか	もういっぱいいかがですか	Anh/chị dùng thêm một chén nữa nhé?
+いいえ、けっこうです	いいえ、けっこうです	Không, đủ rồi ạ
+もう～ですね	もう～ですね	Đã ~ rồi nhỉ
+そろそろ失礼します	そろそろしつれいします	Sắp đến lúc tôi xin phép phải về rồi
+またいらっしゃってください	またいらっしゃってください	Lần sau anh/chị lại đến chơi nhé`,
+
+9: `わかります	わかります	Hiểu, nắm được
+あります	あります	Có (sở hữu)
+好き	すき	Thích
+嫌い	きらい	Ghét
+上手	じょうず	Giỏi, khéo
+下手	へた	Kém, dở
+料理	りょうり	Món ăn, việc nấu ăn
+飲み物	のみもの	Đồ uống
+スポーツ	スポーツ	Thể thao
+野球	やきゅう	Bóng chày
+ダンス	ダンス	Nhảy, khiêu vũ
+音楽	おんがく	Âm nhạc
+歌	うた	Bài hát
+クラシック	クラシック	Nhạc cổ điển
+ジャズ	ジャズ	Nhạc Jazz
+コンサート	コンサート	Buổi hòa nhạc
+カラオケ	カラオケ	Karaoke
+歌舞伎	かぶき	Kịch Kabuki
+絵	え	Tranh, hội họa
+字	じ	Chữ
+漢字	かんじ	Chữ Hán (Kanji)
+ひらがな	ひらがな	Chữ Hiragana
+かたかな	かたかな	Chữ Katakana
+ローマ字	ローマじ	Chữ Latinh (Romaji)
+細かいお金	こまかいおかね	Tiền lẻ
+チケット	チケット	Vé
+時間	じかん	Thời gian
+用事	ようじ	Việc bận, việc riêng
+約束	やくそく	Cuộc hẹn, lời hứa
+ご主人	ごしゅじん	Chồng (của người khác)
+夫	おっと	Chồng (của mình)
+奥さん	おくさん	Vợ (của người khác)
+妻	つま	Vợ (của mình)
+子ども	こども	Con cái
+よく	よく	Tốt, rõ, thường xuyên
+だいたい	だいたい	Đại khái, phần lớn
+たくさん	たくさん	Nhiều
+少し	すこし	Một ít
+全然	ぜんぜん	Hoàn toàn không (đi với phủ định)
+早く	はやく	Sớm, nhanh
+～から	～から	Vì ~
+どうして	どうして	Tại sao
+残念ですね	ざんねんですね	Tiếc quá nhỉ
+すみません	すみません	Xin lỗi
+もしもし	もしもし	A-lô (nghe điện thoại)
+ああ	ああ	À, ôi
+いっしょにいかがですか	いっしょにいかがですか	Anh/chị cùng đi với tôi nhé?
+～はちょっと…	～はちょっと…	~ thì hơi khó (cách từ chối khéo)
+だめですか	だめですか	Không được ạ?
+また今度お願いします	またこんどおねがいします	Xin hẹn anh/chị lần khác vậy`,
+
+10: `います	います	Có, ở (người, động vật)
+あります	あります	Có, ở (đồ vật, thực vật)
+いろいろ	いろいろ	Nhiều, đa dạng
+男の人	おとこのひと	Người đàn ông
+女の人	おんなのひと	Người phụ nữ
+男の子	おとこのこ	Bé trai
+女の子	おんなのこ	Bé gái
+犬	いぬ	Con chó
+猫	ねこ	Con mèo
+木	き	Cây
+物	もの	Vật, đồ vật
+フィルム	フィルム	Cuộn phim
+電池	でんち	Pin
+箱	はこ	Cái hộp
+スイッチ	スイッチ	Công tắc
+冷蔵庫	れいぞうこ	Tủ lạnh
+テーブル	テーブル	Bàn ăn
+ベッド	ベッド	Giường
+棚	たな	Giá, kệ
+ドア	ドア	Cửa ra vào
+窓	まど	Cửa sổ
+ポスト	ポスト	Hòm thư
+ビル	ビル	Tòa nhà cao tầng
+公園	こうえん	Công viên
+喫茶店	きっさてん	Quán giải khát, quán cà phê
+本屋	ほんや	Hiệu sách
+～屋	～や	Cửa hàng ~, tiệm ~
+乗り場	のりば	Bến xe, điểm lên tàu/xe
+県	けん	Tỉnh
+上	うえ	Trên
+下	した	Dưới
+前	まえ	Trước
+うしろ	うしろ	Sau
+右	みぎ	Phải
+左	ひだり	Trái
+中	なか	Trong
+外	そと	Ngoài
+隣	となり	Bên cạnh
+近く	ちかく	Gần
+間	あいだ	Ở giữa
+～や～など	～や～など	~ và ~ v.v.
+一番～	いちばん～	Nhất ~
+～段目	～だんめ	Giá thứ ~, tầng thứ ~
+どうもすみません	どうもすみません	Xin cảm ơn rất nhiều
+チリソース	チリソース	Tương ớt
+奥	おく	Bên trong cùng, phía sâu bên trong
+スパイス・コーナー	スパイス・コーナー	Quầy bán gia vị`,
+
+11: `います	います	Có [子どもが] / Ở [日本に]
+かかります	かかります	Mất, tốn (thời gian, tiền bạc)
+休みます	やすみます	Nghỉ [会社を]
+一つ	ひとつ	1 cái
+二つ	ふたつ	2 cái
+三つ	みっつ	3 cái
+四つ	よっつ	4 cái
+五つ	いつつ	5 cái
+六つ	むっつ	6 cái
+七つ	ななつ	7 cái
+八つ	やっつ	8 cái
+九つ	ここのつ	9 cái
+十	とお	10 cái
+いくつ	いくつ	Mấy cái, bao nhiêu cái
+一人	ひとり	1 người
+二人	ふたり	2 người
+～人	～にん	~ người
+～台	～だい	~ cái, chiếc (máy móc, xe cộ)
+～枚	～まい	~ tờ, tấm, chiếc (vật mỏng)
+～回	～かい	~ lần
+りんご	りんご	Quả táo
+みかん	みかん	Quả quýt
+サンドイッチ	サンドイッチ	Bánh mì kẹp (Sandwich)
+カレー	カレー	Cơm cà ri
+アイスクリーム	アイスクリーム	Kem
+切手	きって	Tem
+はがき	はがき	Bưu thiếp
+封筒	ふうとう	Phong bì
+速達	そくたつ	Chuyển phát nhanh
+書留	かきとめ	Gửi bảo đảm
+エアメール	エアメール	Thư gửi đường hàng không
+船便	ふなびん	Gửi đường biển
+両親	りょうしん	Bố mẹ
+兄弟	きょうだい	Anh chị em
+兄	あに	Anh trai (của mình)
+お兄さん	おにいさん	Anh trai (của người khác)
+姉	あね	Chị gái (của mình)
+お姉さん	おねえさん	Chị gái (của người khác)
+弟	おとうと	Em trai (của mình)
+弟さん	おとうとさん	Em trai (của người khác)
+妹	いもうと	Em gái (của mình)
+妹さん	いもうとさん	Em gái (của người khác)
+外国	がいこく	Nước ngoài
+～時間	～じかん	~ tiếng, ~ giờ đồng hồ
+～週間	～しゅうかん	~ tuần
+～か月	～かげつ	~ tháng
+～年	～ねん	~ năm
+～ぐらい	～ぐらい	Khoảng ~
+どのくらい	どのくらい	Bao lâu, khoảng bao nhiêu
+全部で	ぜんぶで	Tất cả là, tổng cộng
+みんな	みんな	Tất cả, mọi người
+～だけ	～だけ	Chỉ ~
+いらっしゃいませ	いらっしゃいませ	Kính chào quý khách
+いいお天気ですね	いいおてんきですね	Thời tiết đẹp quá nhỉ
+お出かけですか	おでかけですか	Anh/chị đi ra ngoài đấy à?
+ちょっと～まで	ちょっと～まで	Tôi đi đến ~ một chút
+行っていらっしゃい	いっていらっしゃい	Anh/chị đi nhé
+行ってまいります	いってまいります	Tôi đi đây
+それから	それから	Với lại, thêm nữa`,
+
+12: `簡単	かんたん	Đơn giản, dễ
+近い	ちかい	Gần
+遠い	とおい	Xa
+速い	はやい	Nhanh, sớm
+遅い	おそい	Chậm, muộn
+多い	おおい	Nhiều [人が]
+少ない	すくない	Ít [人が]
+暖かい	あたたかい	Ấm áp
+涼しい	すずしい	Mát mẻ
+甘い	あまい	Ngọt
+辛い	からい	Cay
+重い	おもい	Nặng
+軽い	かるい	Nhẹ
+いい	いい	Thích, chọn [コーヒーが]
+季節	きせつ	Mùa
+春	はる	Mùa xuân
+夏	なつ	Mùa hạ (hè)
+秋	あき	Mùa thu
+冬	ふゆ	Mùa đông
+天気	てんき	Thời tiết
+雨	あめ	Mưa
+雪	ゆき	Tuyết
+曇り	くもり	Trời có mây, âm u
+ホテル	ホテル	Khách sạn
+空港	くうこう	Sân bay
+海	うみ	Biển
+世界	せかい	Thế giới
+パーティー	パーティー	Bữa tiệc
+お祭り	おまつり	Lễ hội
+試験	しけん	Kỳ thi, bài kiểm tra
+すき焼き	すきやき	Món lẩu Sukiyaki
+刺身	さしみ	Món gỏi cá sống Sashimi
+おすし	おすし	Món Sushi
+てんぷら	てんぷら	Món tôm/rau tẩm bột rán Tempura
+生け花	いけばな	Nghệ thuật cắm hoa Ikebana
+紅葉	もみじ	Lá đỏ mùa thu
+どちら	どちら	Cái nào (trong 2 cái)
+どちらも	どちらも	Cả hai
+ずっと	ずっと	Hơn hẳn (dùng trong so sánh)
+初めて	はじめて	Lần đầu tiên
+ただいま	ただいま	Tôi đã về đây
+お帰りなさい	おかえりなさい	Anh/chị đã về đấy à
+すごいですね	すごいですね	Giỏi quá nhỉ / Tuyệt quá nhỉ
+でも	でも	Nhưng
+疲れました	つかれました	Tôi mệt rồi`,
+
+13: `遊びます	あそびます	Chơi
+泳ぎます	およぎます	Bơi
+迎えます	むかえます	Đón
+疲れます	つかれます	Mệt
+出します	だします	Gửi [手紙を]
+入ります	はいります	Vào [喫茶店に]
+出ます	でます	Ra khỏi [喫茶店を]
+結婚します	けっこんします	Kết hôn, lập gia đình
+買い物します	かいものします	Mua sắm
+食事します	しょくじします	Dùng bữa, ăn cơm
+散歩します	さんぽします	Đi dạo [公園を]
+大変	たいへん	Vất vả, khó khăn
+欲しい	ほしい	Muốn có
+寂しい	さびしい	Buồn, cô đơn
+広い	ひろい	Rộng
+狭い	せまい	Hẹp
+市役所	しやくしょ	Tòa thị chính, ủy ban nhân dân thành phố
+プール	プール	Bể bơi
+川	かわ	Sông
+経済	けいざい	Kinh tế
+美術	びじゅつ	Mỹ thuật
+釣り	つり	Việc câu cá
+スキー	スキー	Việc trượt tuyết
+会議	かいぎ	Cuộc họp
+登録	とうろく	Việc đăng ký
+週末	しゅうまつ	Cuối tuần
+～ごろ	～ごろ	Khoảng ~ (thời gian)
+何か	なにか	Cái gì đó
+どこか	どこか	Đâu đó
+おなかがすきました	おなかがすきました	Tôi đói bụng rồi
+おなかがいっぱいです	おなかがいっぱいです	Tôi no bụng rồi
+のどが渇きました	のどがかわきました	Tôi khát nước rồi
+そうですね	そうですね	Đúng thế nhỉ
+そうしましょう	そうしましょう	Chúng ta làm như vậy đi
+ご注文は？	ごちゅうもんは？	Quý khách gọi món gì ạ?
+定食	ていしょく	Cơm suất, cơm phần
+牛どん	ぎゅうどん	Cơm thịt bò (Gyudon)
+少々お待ちください	しょうしょうおまちください	Xin vui lòng đợi một chút
+別々に	べつべつに	Riêng rẽ, tính riêng`,
+
+14: `つけます	つけます	Bật (điện, điều hòa)
+消します	けします	Tắt (điện, điều hòa)
+開けます	あけます	Mở (cửa)
+閉めます	しめます	Đóng (cửa)
+急ぎます	いそぎます	Vội, gấp
+待ちます	まちます	Đợi, chờ
+止めます	とめます	Dừng, đỗ (xe)
+曲がります	まがります	Rẽ, quẹo [右へ]
+持ちます	もちます	Cầm, mang
+取ります	とります	Lấy, đưa cho
+手伝います	てつだいます	Giúp đỡ
+呼びます	よびます	Gọi
+話します	はなします	Nói, nói chuyện
+見せます	みせます	Cho xem
+教えます	おしえます	Chỉ bảo, cho biết [住所を]
+始めます	はじめます	Bắt đầu
+降ります	ふります	Rơi [雨が]
+コピーします	コピーします	Sao chép, photocopy
+エアコン	エアコン	Máy điều hòa nhiệt độ
+パスポート	パスポート	Hộ chiếu
+名前	なまえ	Tên
+住所	じゅうしょ	Địa chỉ
+地図	ちず	Bản đồ
+塩	しお	Muối
+砂糖	さとう	Đường
+読み方	よみかた	Cách đọc
+～方	～かた	Cách ~
+ゆっくり	ゆっくり	Chậm rãi, thong thả
+すぐ	すぐ	Ngay lập tức
+また	また	Lại
+あとで	あとで	Sau đó
+もう少し	もうすこし	Thêm một chút nữa
+～ましょうか	～ましょうか	Tôi ~ giúp anh/chị nhé?
+あれ？	あれ？	Ơ? / Ôi? (thán từ ngạc nhiên)
+信号	しんごう	Đèn tín hiệu giao thông
+まっすぐ	まっすぐ	Thẳng
+これでお願いします	これでおねがいします	Thanh toán bằng cái này giúp tôi
+お釣り	おつり	Tiền thừa`,
+
+15: `立ちます	たちます	Đứng
+座ります	すわります	Ngồi
+使います	つかいます	Dùng, sử dụng
+置きます	おきます	Đặt, để
+作ります	つくります	Làm, chế tạo, sản xuất
+売ります	うります	Bán
+知ります	しります	Biết
+住みます	すみます	Sống, cư trú
+研究します	けんきゅうします	Nghiên cứu
+知っています	しっています	Biết (trạng thái)
+住んでいます	すんでいます	Đang sống [大阪に]
+資料	しりょう	Tài liệu, tư liệu
+カタログ	カタログ	Quyển ca-ta-lô
+時刻表	じこくひょう	Bảng giờ tàu/xe chạy
+服	ふく	Quần áo
+製品	せいひん	Sản phẩm
+ソフト	ソフト	Phần mềm
+専門	せんもん	Chuyên môn
+歯医者	はいしゃ	Nha sĩ
+床屋	とこや	Tiệm cắt tóc
+プレイガイド	プレイガイド	Quầy bán vé (nhà hát, hòa nhạc)
+独身	どくしん	Độc thân
+特に	とくに	Đặc biệt là
+思い出します	おもいだします	Nhớ lại
+ご家族	ごかぞく	Gia đình (của người khác)
+いらっしゃいます	いらっしゃいます	Có, ở (kính ngữ của います)
+高校	こうこう	Trường trung học phổ thông`,
+
+16: `乗ります	のります	Lên (tàu, xe) [電車に]
+降ります	おります	Xuống (tàu, xe) [電車を]
+乗り換えます	のりかえます	Chuyển tàu, đổi xe
+浴びます	あびます	Tắm [シャワーを]
+入れます	いれます	Cho vào, bỏ vào
+出します	だします	Rút (tiền), lấy ra
+入ります	はいります	Vào [大学に]
+出ます	でます	Tốt nghiệp [大学を]
+やめます	やめます	Bỏ, thôi việc [会社を]
+押します	おします	Ấn, bấm (nút)
+若い	わかい	Trẻ
+長い	ながい	Dài
+短い	みじかい	Ngắn
+明るい	あかるい	Sáng, tươi sáng
+暗い	くらい	Tối
+背が高い	せがたかい	Cao (người)
+頭がいい	あたまがいい	Thông minh
+体	からだ	Cơ thể, sức khỏe
+頭	あたま	Đầu
+髪	かみ	Tóc
+顔	かお	Khuôn mặt
+目	め	Mắt
+耳	みみ	Tai
+口	くち	Miệng
+歯	は	Răng
+おなか	おなか	Bụng
+足	あし	Chân
+サービス	サービス	Dịch vụ
+ジョギング	ジョギング	Chạy bộ
+シャワー	シャワー	Vòi hoa sen
+緑	みどり	Màu xanh lá cây, cây xanh
+お寺	おてら	Chùa
+神社	じんじゃ	Đền thờ Thần đạo
+留学生	りゅうがくせい	Du học sinh
+～番	～ばん	Số ~
+どうやって	どうやって	Làm thế nào, bằng cách nào
+どの～	どの～	~ nào (từ 3 cái trở lên)
+いいえ、まだまだです	いいえ、まだまだです	Không, tôi vẫn còn kém lắm
+お引き出しですか	おひきだしですか	Quý khách muốn rút tiền ạ?
+まず	まず	Trước tiên
+キャッシュカード	キャッシュカード	Thẻ rút tiền ATM
+暗証番号	あんしょうばんごう	Mã số bí mật (mã PIN)
+次に	つぎに	Tiếp theo
+金額	きんがく	Số tiền
+確認	かくにん	Sự xác nhận
+ボタン	ボタン	Nút bấm`,
+
+17: `覚えます	おぼえます	Nhớ
+忘れます	わすれます	Quên
+なくします	なくします	Làm mất
+出します	だします	Nộp [レポートを]
+払います	はらいます	Trả tiền
+返します	かえします	Trả lại
+出かけます	でかけます	Đi ra ngoài
+脱ぎます	ぬぎます	Cởi (quần áo, giày dép)
+持って行きます	もっていきます	Mang đi
+持って来ます	もってきます	Mang đến
+心配します	しんぱいします	Lo lắng
+残業します	ざんぎょうします	Làm thêm giờ
+出張します	しゅっちょうします	Đi công tác
+飲みます	のみます	Uống [薬を]
+入ります	はいります	Tắm bồn [お風呂に]
+大切	たいせつ	Quan trọng, quý giá
+大丈夫	だいじょうぶ	Không sao, ổn
+危ない	あぶない	Nguy hiểm
+問題	もんだい	Vấn đề, câu hỏi
+答え	こたえ	Câu trả lời
+禁煙	きんえん	Cấm hút thuốc
+健康保険証	けんこうほけんしょう	Thẻ bảo hiểm y tế
+かぜ	かぜ	Cảm cúm
+熱	ねつ	Sốt
+病気	びょうき	Bệnh, ốm
+薬	くすり	Thuốc
+お風呂	おふろ	Bồn tắm, nhà tắm
+上着	うわぎ	Áo khoác
+下着	したぎ	Đồ lót
+先生	せんせい	Bác sĩ (cách gọi bác sĩ)
+2、3日	に、さんにち	2, 3 ngày
+2、3～	に、さん～	2, 3 ~
+～までに	～までに	Trước ~ (thời hạn)
+ですから	ですから	Vì vậy, do đó
+どうしましたか	どうしましたか	Anh/chị bị làm sao vậy?
+～が痛いです	～がいたいです	Tôi bị đau ~
+のど	のど	Cổ họng
+お大事に	おだいじに	Anh/chị giữ gìn sức khỏe nhé`,
+
+18: `できます	できます	Có thể
+洗います	あらいます	Rửa
+弾きます	ひきます	Chơi (nhạc cụ)
+歌います	うたいます	Hát
+集めます	あつめます	Sưu tầm, thu thập
+捨てます	すてます	Vứt, bỏ đi
+換えます	かえます	Đổi
+運転します	うんてんします	Lái xe
+予約します	よやくします	Đặt trước
+見学します	けんがくします	Tham quan học tập
+ピアノ	ピアノ	Đàn Piano
+～メートル	～メートル	~ mét
+国際～	こくさい～	Quốc tế ~
+現金	げんきん	Tiền mặt
+趣味	しゅみ	Sở thích
+日記	にっき	Nhật ký
+お祈り	おいのり	Lời cầu nguyện
+課長	かちょう	Trưởng phòng
+部長	ぶちょう	Trưởng ban, giám đốc bộ phận
+社長	しゃちょう	Giám đốc công ty
+動物	どうぶつ	Động vật
+馬	うま	Con ngựa
+へえ	へえ	Thế à! (thán từ ngạc nhiên)
+それはおもしろいですね	それはおもしろいですね	Điều đó thú vị thật đấy nhỉ
+なかなか	なかなか	Mãi mà không (đi với phủ định)
+牧場	ぼくじょう	Trang trại chăn nuôi
+ぜひ	ぜひ	Nhất định, rất mong`,
+
+19: `登ります	のぼります	Leo [山に]
+泊まります	とまります	Trọ, ở lại [ホテルに]
+掃除します	そうじします	Dọn dẹp, vệ sinh
+洗濯します	せんたくします	Giặt giũ
+練習します	れんしゅうします	Luyện tập
+なります	なります	Trở nên, trở thành
+眠い	ねむい	Buồn ngủ
+強い	つよい	Mạnh, khỏe
+弱い	よわい	Yếu
+調子がいい	ちょうしがいい	Tình trạng tốt (cơ thể, máy móc)
+調子が悪い	ちょうしがわるい	Tình trạng không tốt
+調子	ちょうし	Tình trạng, trạng thái
+ゴルフ	ゴルフ	Môn đánh gôn (Golf)
+相撲	すもう	Môn đấu vật Sumo
+パチンコ	パチンコ	Trò chơi Pachinko
+お茶	おちゃ	Trà đạo
+日	ひ	Ngày
+一度	いちど	Một lần
+一度も	いちども	Chưa một lần nào (đi với phủ định)
+だんだん	だんだん	Dần dần
+もうすぐ	もうすぐ	Sắp sửa
+おかげさまで	おかげさまで	Nhờ trời / Nhờ có anh/chị
+乾杯	かんぱい	Cạn ly
+実は	じつは	Thực ra là
+ダイエット	ダイエット	Việc ăn kiêng
+何回も	なんかいも	Nhiều lần
+しかし	しかし	Tuy nhiên, nhưng
+無理	むり	Quá sức, vô lý
+体にいい	からだにいい	Tốt cho sức khỏe
+ケーキ	ケーキ	Bánh ngọt`,
+
+20: `要ります	いります	Cần [ビザが]
+調べます	しらべます	Tìm hiểu, điều tra, tra cứu
+直します	なおします	Sửa chữa
+修理します	しゅうりします	Sửa chữa (máy móc)
+電話します	でんわします	Gọi điện thoại
+僕	ぼく	Tôi, tớ (nam giới dùng thân mật)
+君	きみ	Cậu, bạn (dùng với người ngang hàng/cấp dưới)
+～君	～くん	Cậu ~, bé ~
+うん	うん	Ừ (cách nói thân mật của はい)
+ううん	ううん	Không (cách nói thân mật của いいえ)
+サラリーマン	サラリーマン	Nhân viên văn phòng
+ことば	ことば	Từ ngữ, tiếng nói
+物価	ぶっか	Vật giá, giá cả sinh hoạt
+着物	きもの	Trang phục truyền thống Kimono
+ビザ	ビザ	Thị thực (Visa)
+初め	はじめ	Ban đầu, lúc đầu
+終わり	おわり	Kết thúc
+こっち	こっち	Phía này, chỗ này (thân mật)
+そっち	そっち	Phía đó, chỗ đó (thân mật)
+あっち	あっち	Phía kia, chỗ kia (thân mật)
+どっち	どっち	Phía nào, cái nào (thân mật)
+この間	このあいだ	Hôm nọ, vừa rồi
+みんなで	みんなで	Tất cả mọi người cùng
+～けど	～けど	~ nhưng (thân mật của が)
+国へ帰るの？	くにへかえるの？	Cậu về nước à?
+どうするの？	どうするの？	Cậu định làm thế nào?
+どうしようかな	どうしようかな	Tôi nên làm thế nào đây nhỉ
+よかったら	よかったら	Nếu được thì, nếu cậu thích thì
+いろいろ	いろいろ	Nhiều thứ`,
+
+21: `思います	おもいます	Nghĩ
+言います	いいます	Nói
+足ります	たります	Đủ
+勝ちます	かちます	Thắng
+負けます	まけます	Thua
+あります	あります	Có, được tổ chức [お祭りが]
+役に立ちます	やくにたちます	Có ích, giúp ích
+むだ	むだ	Lãng phí, vô ích
+不便	ふべん	Bất tiện
+同じ	おなじ	Giống nhau
+すごい	すごい	Ghê gớm, tuyệt vời
+首相	しゅしょう	Thủ tướng
+大統領	だいとうりょう	Tổng thống
+政治	せいじ	Chính trị
+ニュース	ニュース	Tin tức, thời sự
+スピーチ	スピーチ	Bài diễn thuyết, phát biểu
+試合	しあい	Trận đấu
+アルバイト	アルバイト	Việc làm thêm
+意見	いけん	Ý kiến
+お話	おはなし	Câu chuyện, bài nói chuyện
+ユーモア	ユーモア	Sự hài hước
+デザイン	デザイン	Thiết kế
+交通	こうつう	Giao thông
+ラッシュ	ラッシュ	Giờ cao điểm
+最近	さいきん	Gần đây
+たぶん	たぶん	Có lẽ, chắc là
+きっと	きっと	Chắc chắn
+本当に	ほんとうに	Thật sự
+そんなに	そんなに	Không ~ đến mức đó (đi với phủ định)
+～について	～について	Về ~
+しかたがありません	しかたがありません	Đành chịu thôi / Không còn cách nào khác
+しばらくですね	しばらくですね	Lâu rồi không gặp nhỉ
+～でも飲みませんか	～でものみませんか	Anh/chị uống ~ hay gì đó nhé?
+見ないと…	みないと…	Tôi phải xem mới được...
+もちろん	もちろん	Tất nhiên rồi`,
+
+22: `着ます	きます	Mặc (áo, váy)
+はきます	はきます	Mặc (quần), đi (giày, tất)
+かぶります	かぶります	Đội (mũ)
+かけます	かけます	Đeo [眼鏡を]
+生まれます	うまれます	Được sinh ra
+コート	コート	Áo khoác ngoài
+スーツ	スーツ	Bộ đồ vét (Com-lê)
+セーター	セーター	Áo len
+帽子	ぼうし	Mũ
+眼鏡	めがね	Kính mắt
+よく	よく	Thường xuyên
+おめでとうございます	おめでとうございます	Xin chúc mừng
+こちら	こちら	Cái này (lịch sự của これ)
+家賃	やちん	Tiền thuê nhà
+うーん	うーん	Ừm... (tiếng rên suy nghĩ)
+ダイニングキッチン	ダイニングキッチン	Phòng bếp kiêm phòng ăn
+和室	わしつ	Phòng kiểu Nhật
+押し入れ	おしいれ	Tủ âm tường kiểu Nhật
+布団	ふとん	Chăn đệm kiểu Nhật
+アパート	アパート	Nhà chung cư bình dân`,
+
+23: `聞きます	ききます	Hỏi [先生に]
+回します	まわします	Vặn, xoay
+引きます	ひきます	Kéo
+変えます	かえます	Thay đổi
+触ります	さわります	Sờ, chạm vào [ドアに]
+出ます	でます	Đi ra [お釣りが]
+動きます	うごきます	Chuyển động, chạy [時計が]
+歩きます	あるきます	Đi bộ [道を]
+渡ります	わたります	Qua, băng qua [橋を]
+気をつけます	きをつけます	Chú ý, cẩn thận [車に]
+引っ越しします	ひっこしします	Chuyển nhà
+電気屋	でんきや	Cửa hàng đồ điện
+～屋	～や	Cửa hàng ~
+サイズ	サイズ	Kích cỡ (Size)
+音	おと	Âm thanh, tiếng động
+機械	きかい	Máy móc
+つまみ	つまみ	Núm vặn
+故障	こしょう	Hỏng hóc
+道	みち	Đường, con đường
+交差点	こうさてん	Ngã tư
+信号	しんごう	Đèn giao thông
+角	かど	Góc đường
+橋	はし	Cây cầu
+駐車場	ちゅうしゃじょう	Bãi đỗ xe
+～目	～め	Thứ ~ (số thứ tự)
+お正月	おしょうがつ	Tết dương lịch
+ごちそうさまでした	ごちそうさまでした	Cảm ơn vì bữa ăn ngon
+建物	たてもの	Tòa nhà
+外国人登録証	がいこくじんとうろくしょう	Thẻ đăng ký người nước ngoài`,
+
+24: `くれます	くれます	Cho, tặng (tôi)
+連れて行きます	つれていきます	Dẫn đi (người, động vật)
+連れて来ます	つれてきます	Dẫn đến (người, động vật)
+送ります	おくります	Tiễn, đưa đi [人を]
+紹介します	しょうかいします	Giới thiệu
+案内します	あんないします	Hướng dẫn, dẫn đường
+説明します	せつめいします	Giải thích
+いれます	いれます	Pha [お茶を]
+おじいさん	おじいさん	Ông (nội, ngoại)
+おばあさん	おばあさん	Bà (nội, ngoại)
+準備	じゅんび	Sự chuẩn bị
+意味	いみ	Ý nghĩa
+お菓子	おかし	Bánh kẹo
+全部	ぜんぶ	Toàn bộ, tất cả
+自分で	じぶんで	Tự mình
+ほかに	ほかに	Ngoài ra, cái khác
+ワゴン車	ワゴンしゃ	Xe ô tô bán tải nhỏ (xe Van)
+お弁当	おべんとう	Cơm hộp`,
+
+25: `考えます	かんがえます	Suy nghĩ
+着きます	つきます	Đến nơi [駅に]
+留学します	りゅうがくします	Du học
+取ります	とります	Thêm tuổi, già đi [年を]
+いなか	いなか	Quê, nông thôn
+大使館	たいしかん	Đại sứ quán
+グループ	グループ	Nhóm
+チャンス	チャンス	Cơ hội
+億	おく	Một trăm triệu
+もし～たら	もし～たら	Nếu ~ thì
+いくら～ても	いくら～ても	Cho dù ~ bao nhiêu đi nữa
+転勤	てんきん	Chuyển công tác
+こと	こと	Việc, chuyện
+一杯飲みましょう	いっぱいのみましょう	Chúng ta cùng uống một chén nhé
+いろいろお世話になりました	いろいろおせわになりました	Tôi đã nhận được rất nhiều sự giúp đỡ
+頑張ります	がんばります	Tôi sẽ cố gắng
+どうぞお元気で	どうぞおげんきで	Chúc anh/chị mạnh khỏe`,
+
+// ---------------- BÀI 26 - 50 ----------------
+26: `見ます	みます	Xem
+探します	さがします	Tìm kiếm
+遅れます	おくれます	Chậm, Muộn [に]
+間に合います	まにあいます	Kịp giờ [に]
+やります	やります	Làm
+参加します	さんかします	Tham gia, dự [に]
+申し込みます	もうしこみます	Đăng ký
+都合がいい	つごうがいい	Có thời gian, thuận tiện
+都合が悪い	つごうがわるい	Không có thời gian, bận, không thuận tiện
+気分がいい	きぶんがいい	Cảm thấy tốt, cảm thấy khỏe
+気分が悪い	きぶんがわるい	Cảm thấy không tốt, cảm thấy mệt
+新聞社	しんぶんしゃ	Công ty phát hành báo, tòa soạn báo
+柔道	じゅうどう	Judo (nhu đạo)
+運動会	うんどうかい	Hội thi thể thao
+場所	ばしょ	Địa điểm
+ボランティア	ボランティア	Tình nguyện viên
+～弁	～べん	Tiếng~, Giọng~
+今度	こんど	Lần tới
+ずいぶん	ずいぶん	Khá, tương đối
+直接	ちょくせつ	Trực tiếp
+いつでも	いつでも	Lúc nào cũng
+どこでも	どこでも	Ở đâu cũng
+だれでも	だれでも	Ai cũng
+なんでも	なんでも	Cái gì cũng
+こんな	こんな	~như thế này
+そんな	そんな	~như thế đó
+あんな	あんな	~như thế kia
+片付きます	かたづきます	Dọn dẹp ngăn nắp [が]
+ごみ	ごみ	Rác
+出します	だします	Đổ, để (rác) [を]
+燃えます	もえます	Cháy được [が]
+置き場	おきば	Nơi để 「Nhà kho」
+瓶	びん	Cái chai
+缶	かん	Cái lon, hộp kim loại
+お湯	おゆ	Nước nóng
+ガス	ガス	Ga (gas)
+連絡します	れんらくします	Liên lạc
+困ったなあ	こまったなあ	Làm thế nào đây! / Gay quá
+電子メール	でんしメール	Thư điện tử, email
+宇宙	うちゅう	Vũ trụ
+怖い	こわい	Sợ
+宇宙船	うちゅうせん	Tàu vũ trụ
+別の	べつの	Khác
+宇宙飛行士	うちゅうひこうし	Nhà du hành vũ trụ
+おかしい	おかしい	Buồn cười, kỳ cục
+夕食	ゆうしょく	Bữa tối`,
+
+27: `飼います	かいます	Nuôi (động vật)
+建てます	たてます	Xây dựng
+走ります	はしります	Chạy [道を]
+取ります	とります	Lấy, xin (nghỉ phép) [休みを]
+見えます	みえます	Nhìn thấy [山が]
+聞こえます	きこえます	Nghe thấy [音が]
+できます	できます	Được xây xong, hoàn thành [空港が]
+開きます	ひらきます	Mở, tổ chức (lớp học) [教室を]
+ペット	ペット	Thú cưng
+鳥	とり	Chim
+声	こえ	Giọng nói, tiếng kêu
+波	なみ	Sóng
+花火	はなび	Pháo hoa
+景色	けしき	Phong cảnh
+昼間	ひるま	Ban ngày
+昔	むかし	Ngày xưa
+道具	どうぐ	Dụng cụ
+自動販売機	じどうはんばいき	Máy bán hàng tự động
+通信販売	つうしんはんばい	Bán hàng qua mạng / bưu điện
+クリーニング	クリーニング	Giặt là
+マンション	マンション	Chung cư cao cấp
+台所	だいどころ	Nhà bếp
+～教室	～きょうしつ	Lớp học ~
+パーティールーム	パーティールーム	Phòng tiệc
+方	かた	Người, vị (kính ngữ của 人)
+～後	～ご	Sau ~ (khoảng thời gian)
+～しか	～しか	Chỉ ~ (đi với phủ định)
+ほかの	ほかの	Khác
+はっきり	はっきり	Rõ ràng
+ほとんど	ほとんど	Hầu như, phần lớn
+関西空港	かんさいくうこう	Sân bay Kansai
+秋葉原	あきはばら	Khu phố điện tử Akihabara
+伊豆	いず	Bán đảo Izu
+日曜大工	にちようだいく	Việc tự sửa chữa đồ trong nhà ngày chủ nhật
+本棚	ほんだな	Giá sách
+夢	ゆめ	Giấc mơ, ước mơ
+将来	しょうらい	Tương lai
+ドラえもん	ドラえもん	Đôrêmon
+ポケット	ポケット	Túi áo, túi quần`,
+
+28: `売れます	うれます	Bán chạy [パンが]
+踊ります	おどります	Nhảy, khiêu vũ
+かみます	かみます	Nhai, cắn
+選びます	えらびます	Chọn lựa
+違います	ちがいます	Khác, nhầm
+通います	かよいます	Đi lại thường xuyên (đi học, đi làm) [大学に]
+メモします	メモします	Ghi chép
+まじめ	まじめ	Nghiêm túc, chăm chỉ
+熱心	ねっしん	Nhiệt tình
+優しい	やさしい	Hiền lành, tốt bụng
+偉い	えらい	Vĩ đại, giỏi giang
+ちょうどいい	ちょうどいい	Vừa vặn, vừa đúng
+習慣	しゅうかん	Tập quán, thói quen
+経験	けいけん	Kinh nghiệm
+力	ちから	Sức mạnh, năng lực
+人気	にんき	Được yêu thích, nổi tiếng
+形	かたち	Hình dáng
+色	いろ	Màu sắc
+味	あじ	Vị, mùi vị
+ガム	ガム	Kẹo cao su
+品物	しなもの	Hàng hóa
+値段	ねだん	Giá cả
+給料	きゅうりょう	Tiền lương
+ボーナス	ボーナス	Tiền thưởng
+番組	ばんぐみ	Chương trình (TV, radio)
+ドラマ	ドラマ	Phim truyền hình
+小説	しょうせつ	Tiểu thuyết
+小説家	しょうせつか	Nhà văn viết tiểu thuyết
+歌手	かしゅ	Ca sĩ
+管理人	かんりにん	Người quản lý (chung cư)
+息子	むすこ	Con trai (mình)
+息子さん	むすこさん	Con trai (người khác)
+娘	むすめ	Con gái (mình)
+娘さん	むすめさん	Con gái (người khác)
+自分	じぶん	Tự mình, bản thân
+将来	しょうらい	Tương lai
+しばらく	しばらく	Một chút, một lát
+たいてい	たいてい	Thông thường, đại khái
+それに	それに	Hơn nữa, thêm vào đó
+それで	それで	Vì vậy, do đó
+ちょっとお願いがあるんですが	ちょっとおねがいがあるんですが	Tôi có chút việc muốn nhờ...
+ホームステイ	ホームステイ	Ở trọ nhà dân (Homestay)
+会話	かいわ	Hội thoại
+おしゃべりします	おしゃべりします	Tán gẫu, nói chuyện phiếm
+お知らせ	おしらせ	Thông báo
+日にち	ひにち	Ngày tháng
+土	ど	Thứ bảy
+体育館	たいいくかん	Nhà thi đấu thể chất
+無料	むりょう	Miễn phí`,
+
+29: `開きます	あきます	Mở [ドアが]
+閉まります	しまります	Đóng [ドアが]
+つきます	つきます	Bật, sáng [電気が]
+消えます	きえます	Tắt [電気が]
+込みます	こみます	Đông đúc, tắc nghẽn [道が]
+すきます	すきます	Vắng vẻ, thông thoáng [道が]
+壊れます	こわれます	Bị hỏng [いすが]
+割れます	われます	Bị vỡ [コップが]
+折れます	おれます	Bị gãy [木が]
+破れます	やぶれます	Bị rách [紙が]
+汚れます	よごれます	Bị bẩn [服が]
+付きます	つきます	Có dính, gắn [ポケットが]
+外れます	はずれます	Bị tuột, rơi ra [ボタンが]
+止まります	とまります	Dừng lại [エレベーターが]
+まちがえます	まちがえます	Nhầm lẫn
+落とします	おとします	Làm rơi
+掛かります	かかります	Khóa [かぎが]
+お皿	おさら	Cái đĩa
+お茶碗	おちゃわん	Cái bát ăn cơm
+コップ	コップ	Cái cốc
+ガラス	ガラス	Kính, thủy tinh
+袋	ふくろ	Cái túi
+財布	さいふ	Cái ví
+枝	えだ	Cành cây
+駅員	えきいん	Nhân viên nhà ga
+この辺	このへん	Quanh đây, vùng này
+～辺	～へん	Quanh khu vực ~
+このくらい	このくらい	Khoảng chừng này
+お先にどうぞ	おさきにどうぞ	Xin mời anh/chị đi trước
+ああ、よかった	ああ、よかった	Ôi, may quá
+今の電車	いまのでんしゃ	Chuyến tàu vừa rồi
+忘れ物	わすれもの	Đồ bỏ quên
+～側	～がわ	Phía ~, bên ~
+ポケット	ポケット	Túi
+覚えていません	おぼえていません	Tôi không nhớ
+網棚	あみだな	Giá để hành lý trên tàu
+確か	たしか	Hình như, nếu tôi nhớ không nhầm
+四ツ谷	よつや	Ga Yotsuya
+地震	じしん	Động đất
+壁	かべ	Bức tường
+針	はり	Kim đồng hồ
+指します	さします	Chỉ (kim đồng hồ)
+駅前	えきまえ	Trước nhà ga
+倒れます	たおれます	Đổ, ngã
+西	にし	Phía Tây
+方	ほう	Phía, hướng`,
+
+30: `はります	はります	Dán, đính
+掛けます	かけます	Treo [絵を]
+飾ります	かざります	Trang trí
+並べます	ならべます	Xếp hàng, bày biện
+植えます	うえます	Trồng (cây)
+戻します	もどします	Trả lại chỗ cũ
+まとめます	まとめます	Tổng hợp, tóm tắt
+片付けます	かたづけます	Dọn dẹp
+しまいます	しまいます	Cất đi
+決めます	きめます	Quyết định
+知らせます	しらせます	Thông báo
+相談します	そうだんします	Thảo luận, bàn bạc
+予習します	よしゅうします	Chuẩn bị bài trước
+復習します	ふくしゅうします	Ôn tập bài
+そのままにします	そのままにします	Để nguyên như vậy
+お子さん	おこさん	Con (của người khác)
+授業	じゅぎょう	Giờ học, tiết học
+講義	こうぎ	Bài giảng (đại học)
+ミーティング	ミーティング	Cuộc họp
+予定	よてい	Dự định, lịch trình
+お知らせ	おしらせ	Bản thông báo
+案内書	あんないしょ	Sách hướng dẫn
+カレンダー	カレンダー	Lịch
+ポスター	ポスター	Áp phích, poster
+ごみ箱	ごみばこ	Thùng rác
+人形	にんぎょう	Búp bê
+花瓶	かびん	Lọ hoa
+鏡	かがみ	Cái gương
+引き出し	ひきだし	Ngăn kéo
+玄関	げんかん	Cửa ra vào (tiền sảnh)
+廊下	ろうか	Hành lang
+壁	かべ	Tường
+池	いけ	Cái ao
+交番	こうばん	Đồn cảnh sát khu vực
+元の所	もとのところ	Chỗ cũ
+周り	まわり	Xung quanh
+真ん中	まんなか	Ở giữa, trung tâm
+隅	すみ	Góc
+まだ	まだ	Vẫn, chưa
+～ほど	～ほど	Khoảng ~
+予定表	よていひょう	Bảng kế hoạch
+ご苦労さま	ごくろうさま	Anh/chị đã vất vả rồi
+希望	きぼう	Nguyện vọng, hy vọng
+何かご希望がありますか	なにかごきぼうがありますか	Anh/chị có nguyện vọng gì không?
+ミュージカル	ミュージカル	Nhạc kịch
+それはいいですね	それはいいですね	Nghe hay đấy nhỉ
+丸い	まるい	Tròn
+月	つき	Mặt trăng
+ある～	ある～	Một ~ nào đó
+地球	ちきゅう	Trái đất
+うれしい	うれしい	Vui mừng
+嫌	いや	Ghét, không thích
+すると	すると	Thế rồi, ngay lập tức
+目が覚めます	めがさめます	Tỉnh giấc, mở mắt`,
+
+31: `続けます	つづけます	Tiếp tục
+見つけます	みつけます	Tìm thấy
+取ります	とります	Lấy, nghỉ [休みを]
+受けます	うけます	Tham dự, thi [試験を]
+申し込みます	もうしこみます	Đăng ký
+休憩します	きゅうけいします	Nghỉ giải lao
+連休	れんきゅう	Kỳ nghỉ liền nhau
+作文	さくぶん	Bài văn
+発表	はっぴょう	Phát biểu, thuyết trình
+展覧会	てんらんかい	Triển lãm
+結婚式	けっこんしき	Lễ cưới
+お葬式	おそうしき	Đám tang
+式	しき	Buổi lễ
+本社	ほんしゃ	Trụ sở chính
+支店	してん	Chi nhánh
+教会	きょうかい	Nhà thờ
+大学院	だいがくいん	Cao học (sau đại học)
+動物園	どうぶつえん	Sở thú
+温泉	おんせん	Suối nước nóng
+お客さん	おきゃくさん	Khách hàng, vị khách
+だれか	だれか	Ai đó
+～の方	～のほう	Phía ~, hướng ~
+ずっと	ずっと	Suốt, hơn hẳn
+残ります	のこります	Ở lại, còn lại
+月に	つきに	Mỗi tháng
+普通の	ふつうの	Thông thường
+インターネット	インターネット	Internet
+村	むら	Làng
+映画館	えいがかん	Rạp chiếu phim
+嫌	いや	Ghét, chán
+空	そら	Bầu trời
+閉じます	とじます	Nhắm (mắt), đóng lại
+都会	とかい	Thành phố, đô thị
+子どもたち	こどもたち	Bọn trẻ
+自由に	じゆうに	Tự do
+世界中	せかいじゅう	Khắp thế giới
+集まります	あつまります	Tập trung, tụ họp
+美しい	うつくしい	Đẹp
+自然	しぜん	Thiên nhiên
+素晴らしさ	すばらしさ	Sự tuyệt vời
+気がつきます	きがつきます	Nhận ra, để ý thấy`,
+
+32: `運動します	うんどうします	Vận động, tập thể dục
+成功します	せいこうします	Thành công
+失敗します	しっぱいします	Thất bại [試験に]
+合格します	ごうかくします	Đỗ, trúng tuyển [試験に]
+戻ります	もどります	Quay lại, trở về
+やみます	やみます	Tạnh, ngừng [雨が]
+晴れます	はれます	Nắng, quang đãng
+曇ります	くもります	Có mây, âm u
+吹きます	ふきます	Thổi [風が]
+治ります	なおります	Khỏi bệnh, lành [病気が]
+直ります	なおります	Được sửa chữa [故障が]
+続きます	つづきます	Tiếp tục [熱が]
+ひきます	ひきます	Bị cảm [かぜを]
+冷やします	ひやします	Làm lạnh, chườm lạnh
+心配	しんぱい	Lo lắng
+十分	じゅうぶん	Đầy đủ
+おかしい	おかしい	Lạ, buồn cười
+うるさい	うるさい	Ồn ào
+やけど	やけど	Bỏng
+けが	けが	Vết thương
+せき	せき	Ho
+インフルエンザ	インフルエンザ	Bệnh cúm
+空	そら	Bầu trời
+太陽	たいよう	Mặt trời
+星	ほし	Ngôi sao
+月	つき	Mặt trăng
+風	かぜ	Gió
+北	きた	Phía Bắc
+南	みなみ	Phía Nam
+東	ひがし	Phía Đông
+西	にし	Phía Tây
+水道	すいどう	Nước máy
+エンジン	エンジン	Động cơ
+チーム	チーム	Đội, nhóm
+今夜	こんや	Tối nay
+夕方	ゆうがた	Chiều tối
+まえ	まえ	Trước đây
+遅く	おそく	Muộn
+こんなに	こんなに	Như thế này
+そんなに	そんなに	Như thế đó
+あんなに	あんなに	Như thế kia
+ヨーロッパ	ヨーロッパ	Châu Âu
+元気	げんき	Khỏe mạnh
+胃	い	Dạ dày
+働きすぎ	はたらきすぎ	Làm việc quá sức
+ストレス	ストレス	Căng thẳng (Stress)
+無理をします	むりをします	Làm quá sức
+ゆっくりします	ゆっくりします	Nghỉ ngơi thư giãn
+星占い	ほしうらない	Bói sao, tử vi
+おうし座	おうしざ	Cung Kim Ngưu
+困ります	こまります	Gặp rắc rối, khó xử
+宝くじ	たからくじ	Xổ số
+当たります	あたります	Trúng (xổ số)
+健康	けんこう	Sức khỏe
+恋愛	れんあい	Tình yêu
+恋人	こいびと	Người yêu
+ラッキーアイテム	ラッキーアイテム	Vật may mắn
+石	いし	Đá`,
+
+33: `逃げます	にげます	Chạy trốn
+騒ぎます	さわぎます	Làm ồn, làm ầm ĩ
+あきらめます	あきらめます	Từ bỏ, đầu hàng
+投げます	なげます	Ném
+守ります	まもります	Tuân thủ, bảo vệ
+上げます	あげます	Nâng lên, giơ lên
+下げます	さげます	Hạ xuống
+伝えます	つたえます	Truyền đạt, nhắn lại
+注意します	ちゅういします	Chú ý, nhắc nhở [車に]
+外します	はずします	Rời khỏi (chỗ ngồi) [席を]
+だめ	だめ	Không được, hỏng
+席	せき	Chỗ ngồi
+ファイト	ファイト	Cố lên!
+マーク	マーク	Ký hiệu, nhãn hiệu
+ボール	ボール	Quả bóng
+洗濯機	せんたくき	Máy giặt
+～機	～き	Máy ~
+規則	きそく	Quy tắc, nội quy
+使用禁止	しようきんし	Cấm sử dụng
+立入禁止	たちいりきんし	Cấm vào
+入口	いりぐち	Lối vào
+出口	でぐち	Lối ra
+非常口	ひじょうぐち	Cửa thoát hiểm
+無料	むりょう	Miễn phí
+本日休業	ほんじつきゅうぎょう	Hôm nay nghỉ
+営業中	えいぎょうちゅう	Đang mở cửa kinh doanh
+使用中	しようちゅう	Đang sử dụng
+～中	～ちゅう	Đang ~
+どういう	どういう	Như thế nào
+もう	もう	Nữa, thêm
+あと～	あと～	Còn ~ nữa
+駐車違反	ちゅうしゃいはん	Vi phạm đỗ xe
+そりゃあ	そりゃあ	Cái đó thì...
+～以内	～いない	Trong vòng ~
+警察	けいさつ	Cảnh sát
+罰金	ばっきん	Tiền phạt
+電報	でんぽう	Điện tín
+人々	ひとびと	Mọi người
+急用	きゅうよう	Việc gấp
+打ちます	うちます	Gửi (điện tín) [電報を]
+電報代	でんぽうだい	Phí gửi điện tín
+できるだけ	できるだけ	Cố gắng hết mức có thể
+短く	みじかく	Ngắn gọn
+また	また	Lại, hơn nữa
+例えば	たとえば	Ví dụ như
+危篤	きとく	Nguy kịch
+重い病気	おもいびょうき	Bệnh nặng
+明日	あす	Ngày mai
+留守	るす	Vắng nhà
+留守番	るすばん	Trông nhà
+お祝い	おいわい	Chúc mừng
+亡くなります	なくなります	Qua đời, mất
+悲しみ	かなしみ	Nỗi buồn
+利用します	りようします	Sử dụng, tận dụng`,
+
+34: `磨きます	みがきます	Đánh (răng), mài [歯を]
+組み立てます	くみたてます	Lắp ráp
+折ります	おります	Gấp, bẻ, gập
+気がつきます	きがつきます	Nhận ra, phát hiện [忘れ物に]
+つけます	つけます	Chấm (xì dầu) [しょうゆを]
+見つかります	みつかります	Được tìm thấy [かぎが]
+します	します	Đeo (cà vạt) [ネクタイを]
+質問します	しつもんします	Đặt câu hỏi
+細い	ほそい	Mảnh, thon, nhỏ
+太い	ふとい	To, béo, dày
+盆踊り	ぼんおどり	Điệu múa Bon
+スポーツクラブ	スポーツクラブ	Câu lạc bộ thể thao
+家具	かぐ	Đồ nội thất
+キー	キー	Phím, chìa khóa
+シートベルト	シートベルト	Dây an toàn
+説明書	せつめいしょ	Sách hướng dẫn sử dụng
+図	ず	Hình vẽ, sơ đồ
+線	せん	Đường kẻ, vạch
+矢印	やじるし	Mũi tên
+黒	くろ	Màu đen
+白	しろ	Màu trắng
+赤	あか	Màu đỏ
+青	あお	Màu xanh
+紺	こん	Màu xanh tím than
+黄色	きいろ	Màu vàng
+茶色	ちゃいろ	Màu nâu
+しょうゆ	しょうゆ	Nước tương, xì dầu
+ソース	ソース	Nước sốt
+～か～	～か～	~ hoặc ~
+昨夜	ゆうべ	Tối qua
+さっき	さっき	Lúc nãy
+茶道	さどう	Trà đạo
+お茶をたてます	おちゃをたてます	Pha trà (trà đạo)
+先に	さきに	Trước
+載せます	のせます	Đặt lên, để lên
+これでいいですか	これでいいですか	Thế này được chưa ạ?
+どうなさいますか	どうなさいますか	Anh/chị muốn làm thế nào ạ?
+カット	カット	Cắt tóc
+シャンプー	シャンプー	Gội đầu
+どういうふうになさいますか	どういうふうになさいますか	Anh/chị muốn cắt kiểu như thế nào?
+ショート	ショート	Tóc ngắn
+～みたいにしてください	～みたいにしてください	Hãy làm giống như ~
+これでよろしいでしょうか	これでよろしいでしょうか	Như thế này đã được chưa ạ?
+どうもありがとうございました	どうもありがとうございました	Xin chân thành cảm ơn
+さします	さします	Che (ô) [かさを]
+開きます	ひらきます	Mở (sách, ô)
+にんじん	にんじん	Cà rốt
+玉ねぎ	たまねぎ	Hành tây
+じゃがいも	じゃがいも	Khoai tây
+鍋	なべ	Cái nồi
+火	ひ	Lửa
+火にかけます	ひにかけます	Đặt lên bếp lửa
+煮ます	にます	Ninh, hầm, nấu
+煮えます	にえます	Chín nhừ
+どんぶり	どんぶり	Bát tô`,
+
+35: `咲きます	さきます	Nở [花が]
+変わります	かわります	Thay đổi [色が]
+困ります	こまります	Gặp khó khăn, rắc rối
+付けます	つけます	Đánh dấu [丸を]
+拾います	ひろいます	Nhặt lên
+かかります	かかります	Có điện thoại [電話が]
+楽	らく	Thoải mái, nhàn hạ
+正しい	ただしい	Đúng, chính xác
+珍しい	めずらしい	Hiếm, lạ
+方	かた	Người, vị (kính ngữ)
+向こう	むこう	Phía bên kia
+島	しま	Hòn đảo
+村	むら	Ngôi làng
+港	みなと	Bến cảng
+近所	きんじょ	Hàng xóm, vùng lân cận
+屋上	おくじょう	Sân thượng
+海外	かいがい	Nước ngoài, hải ngoại
+山登り	やまのぼり	Leo núi
+ハイキング	ハイキング	Đi bộ dã ngoại (Hiking)
+機会	きかい	Cơ hội
+許可	きょか	Sự cho phép
+丸	まる	Hình tròn, dấu tròn
+操作	そうさ	Thao tác, vận hành
+方法	ほうほう	Phương pháp
+設備	せつび	Thiết bị
+カーテン	カーテン	Rèm cửa
+ひも	ひも	Sợi dây
+ふた	ふた	Cái nắp, vung
+葉	は	Lá cây
+曲	きょく	Bản nhạc
+楽しみ	たのしみ	Điều mong đợi, niềm vui
+もっと	もっと	Hơn nữa
+初めに	はじめに	Đầu tiên là
+これで終わります	これでおわります	Xin kết thúc tại đây
+それなら	それなら	Nếu vậy thì
+夜行バス	やこうバス	Xe buýt chạy đêm
+旅行社	りょこうしゃ	Công ty du lịch
+詳しい	くわしい	Chi tiết, rành rẽ
+スキー場	スキーじょう	Khu trượt tuyết
+朱	しゅ	Màu đỏ son
+交わります	まじわります	Giao lưu, tiếp xúc
+ことわざ	ことわざ	Tục ngữ
+仲よくします	なかよくします	Quan hệ tốt, hòa thuận
+必要	ひつよう	Cần thiết`,
+
+36: `届きます	とどきます	Được gửi đến [荷物が]
+出ます	でます	Tham gia [試合に]
+打ちます	うちます	Đánh máy [ワープロを]
+貯金します	ちょきんします	Tiết kiệm tiền
+太ります	ふとります	Béo lên, tăng cân
+やせます	やせます	Gầy đi, giảm cân
+過ぎます	すぎます	Quá, trôi qua [7時を]
+慣れます	なれます	Quen với [習慣に]
+硬い	かたい	Cứng
+軟らかい	やわらかい	Mềm
+電子～	でんし～	Điện tử ~
+携帯～	けいたい～	Di động ~
+工場	こうじょう	Nhà máy, công xưởng
+健康	けんこう	Sức khỏe
+剣道	けんどう	Kiếm đạo (Kendo)
+毎週	まいしゅう	Hàng tuần
+毎月	まいつき	Hàng tháng
+毎年	まいとし	Hàng năm
+やっと	やっと	Cuối cùng thì (sau bao nỗ lực)
+かなり	かなり	Khá là
+必ず	かならず	Nhất định
+絶対に	ぜったいに	Tuyệt đối
+上手に	じょうずに	Giỏi, khéo léo
+できるだけ	できるだけ	Cố gắng hết sức có thể
+このごろ	このごろ	Dạo này, gần đây
+～ずつ	～ずつ	Từng ~ một
+そのほうが～	そのほうが～	Cách đó thì ~ hơn
+お客様	おきゃくさま	Quý khách
+特別	とくべつ	Đặc biệt
+していらっしゃいます	していらっしゃいます	Đang làm (kính ngữ)
+水泳	すいえい	Bơi lội
+～とか、～とか	～とか、～とか	Nào là ~, nào là ~
+タンゴ	タンゴ	Điệu nhảy Tango
+チャレンジします	チャレンジします	Thử thách
+気持ち	きもち	Tâm trạng, cảm giác
+乗り物	のりもの	Phương tiện giao thông
+歴史	れきし	Lịch sử
+～世紀	～せいき	Thế kỷ ~
+遠く	とおく	Xa xôi
+汽車	きしゃ	Tàu hỏa hơi nước
+汽船	きせん	Tàu thủy hơi nước
+大勢の～	おおぜいの～	Nhiều ~ (người)
+運びます	はこびます	Vận chuyển, mang vác
+飛びます	とびます	Bay
+安全	あんぜん	An toàn
+宇宙	うちゅう	Vũ trụ
+地球	ちきゅう	Trái đất`,
+
+37: `褒めます	ほめます	Khen ngợi
+しかります	しかります	Mắng
+誘います	さそいます	Rủ, mời
+起こします	おこします	Đánh thức
+招待します	しょうたいします	Mời (tiệc, sự kiện)
+頼みます	たのみます	Nhờ vả
+注意します	ちゅういします	Nhắc nhở, cảnh báo
+とります	とります	Ăn cắp, lấy trộm
+踏みます	ふみます	Giẫm lên
+壊します	こわします	Làm hỏng
+汚します	よごします	Làm bẩn
+行います	おこないます	Tổ chức, tiến hành
+輸出します	ゆしゅつします	Xuất khẩu
+輸入します	ゆにゅうします	Nhập khẩu
+翻訳します	ほんやくします	Biên dịch (dịch sách, tài liệu)
+発明します	はつめいします	Phát minh
+発見します	はっけんします	Phát hiện
+設計します	せっけいします	Thiết kế
+米	こめ	Gạo
+麦	むぎ	Lúa mạch
+石油	せきゆ	Dầu mỏ
+原料	げんりょう	Nguyên liệu
+デート	デート	Hẹn hò
+泥棒	どろぼう	Tên trộm
+警官	けいかん	Cảnh sát
+建築家	けんちくか	Kiến trúc sư
+科学者	かがくしゃ	Nhà khoa học
+漫画	まんが	Truyện tranh
+世界中	せかいじゅう	Khắp thế giới
+～中	～じゅう	Khắp ~
+～によって	～によって	Bởi ~ (trong câu bị động)
+よかったですね	よかったですね	May quá nhỉ / Tốt quá nhỉ
+ドミニカ	ドミニカ	Nước Cộng hòa Dominica
+ライト兄弟	ライトきょうだい	Anh em nhà Wright
+源氏物語	げんじものがたり	Truyện Genji
+紫式部	むらさきしきぶ	Murasaki Shikibu
+グラハム・ベル	グラハム・ベル	Graham Bell
+東照宮	とうしょうぐう	Đền Toshogu
+江戸時代	えどじだい	Thời đại Edo
+サウジアラビア	サウジアラビア	Ả Rập Xê Út
+埋め立てます	うめたてます	Lấp biển, san lấp mặt bằng
+技術	ぎじゅつ	Kỹ thuật
+土地	とち	Đất đai
+騒音	そうおん	Tiếng ồn
+利用します	りようします	Sử dụng
+アクセス	アクセス	Đường đi vào, truy cập
+～世紀	～せいき	Thế kỷ ~
+豪華	ごうか	Tráng lệ, xa hoa
+彫刻	ちょうこく	Điêu khắc
+眠ります	ねむります	Ngủ
+彫ります	ほります	Chạm, khắc
+仲間	なかま	Bạn bè, đồng đội
+そのあと	そのあと	Sau đó
+一生懸命	いっしょうけんめい	Chăm chỉ, hết mình
+ねずみ	ねずみ	Con chuột
+一匹もいません	いっぴきもいません	Không có lấy một con nào
+眠り猫	ねむりねこ	Bức chạm khắc Mèo ngủ`,
+
+38: `育てます	そだてます	Nuôi dưỡng, trồng trọt
+運びます	はこびます	Mang vác, vận chuyển
+亡くなります	なくなります	Qua đời, mất
+入院します	にゅういんします	Nhập viện
+退院します	たいいんします	Xuất viện
+入れます	いれます	Bật (nguồn điện) [電源を]
+切ります	きります	Tắt (nguồn điện) [電源を]
+掛けます	かけます	Khóa (cửa) [かぎを]
+気持ちがいい	きもちがいい	Dễ chịu, sảng khoái
+気持ちが悪い	きもちがわるい	Khó chịu, buồn nôn
+大きな～	おおきな～	To, lớn
+小さな～	ちいさな～	Nhỏ, bé
+赤ちゃん	あかちゃん	Em bé
+小学校	しょうがっこう	Trường tiểu học
+中学校	ちゅうがっこう	Trường trung học cơ sở
+駅前	えきまえ	Trước nhà ga
+海岸	かいがん	Bờ biển
+うそ	うそ	Lời nói dối
+書類	しょるい	Tài liệu, giấy tờ
+電源	でんげん	Nguồn điện
+～製	～せい	Sản xuất tại ~
+あ、いけない	あ、いけない	Ối, chết rồi / Hỏng rồi
+お先に	おさきに	Xin phép về trước / đi trước
+原爆ドーム	げんばくドーム	Mái vòm Bom nguyên tử (Hiroshima)
+回覧	かいらん	Thông báo chuyền tay
+研究室	けんきゅうしつ	Phòng nghiên cứu
+きちんと	きちんと	Gọn gàng, ngay ngắn, tử tế
+整理します	せいりします	Sắp xếp, chỉnh lý
+～という本	～というほん	Cuốn sách có tên là ~
+～冊	～さつ	~ quyển, cuốn
+はんこ	はんこ	Con dấu
+押します	おします	Đóng (dấu) [はんこを]
+双子	ふたご	Sinh đôi
+姉妹	しまい	Chị em gái
+5年生	ごねんせい	Học sinh lớp 5
+似ています	にています	Giống nhau
+性格	せいかく	Tính cách
+おとなしい	おとなしい	Hiền lành, ít nói
+世話をします	せわをします	Chăm sóc
+時間がたちます	じかんがたちます	Thời gian trôi qua
+大好き	だいすき	Rất thích
+～点	～てん	~ điểm
+クラス	クラス	Lớp học
+けんかします	けんかします	Cãi nhau, đánh nhau
+不思議	ふしぎ	Kỳ lạ, bí ẩn`,
+
+39: `答えます	こたえます	Trả lời [質問に]
+倒れます	たおれます	Đổ, ngã [ビルが]
+焼けます	やけます	Cháy, nướng [家が]
+通ります	とおります	Đi qua [道を]
+死にます	しにます	Chết
+びっくりします	びっくりします	Ngạc nhiên, giật mình
+がっかりします	がっかりします	Thất vọng
+安心します	あんしんします	Yên tâm
+遅刻します	ちこくします	Đi muộn
+早退します	そうたいします	Về sớm
+けんかします	けんかします	Cãi nhau, đánh nhau
+離婚します	りこんします	Ly hôn
+複雑	ふくざつ	Phức tạp
+邪魔	じゃま	Cản trở, phiền phức
+汚い	きたない	Bẩn thỉu
+うれしい	うれしい	Vui mừng
+悲しい	かなしい	Buồn bã
+恥ずかしい	はずかしい	Xấu hổ, ngượng ngùng
+地震	じしん	Động đất
+台風	たいふう	Bão
+火事	かじ	Hỏa hoạn, cháy nhà
+事故	じこ	Tai nạn
+お見合い	おみあい	Xem mắt
+電話代	でんわだい	Tiền điện thoại
+～代	～だい	Tiền phí ~
+フロント	フロント	Quầy lễ tân
+～号室	～ごうしつ	Phòng số ~
+汗	あせ	Mồ hôi
+汗をかきます	あせをかきます	Ra mồ hôi
+タオル	タオル	Khăn mặt
+せっけん	せっけん	Xà phòng
+大勢	おおぜい	Đông người
+お疲れさまでした	おつかれさまでした	Anh/chị đã vất vả rồi
+伺います	うかがいます	Tôi xin phép đến (khiêm nhường ngữ)
+途中で	とちゅうで	Giữa đường, nửa chừng
+トラック	トラック	Xe tải
+ぶつかります	ぶつかります	Đâm vào, va chạm
+並びます	ならびます	Xếp hàng
+大人	おとな	Người lớn
+洋服	ようふく	Quần áo kiểu Âu
+西洋化します	せいようかします	Âu hóa, Tây hóa
+合います	あいます	Vừa, hợp
+今では	いまでは	Ngày nay, bây giờ thì
+成人式	せいじんしき	Lễ trưởng thành`,
+
+40: `数えます	かぞえます	Đếm
+測ります	はかります	Đo, cân [重さを]
+確かめます	たしかめます	Xác nhận lại
+合います	あいます	Vừa, khớp [サイズが]
+出発します	しゅっぱつします	Xuất phát
+到着します	とうちゃくします	Đến nơi
+酔います	よいます	Say (rượu, tàu xe)
+危険	きけん	Nguy hiểm
+必要	ひつよう	Cần thiết
+宇宙	うちゅう	Vũ trụ
+地球	ちきゅう	Trái đất
+忘年会	ぼうねんかい	Tiệc tất niên
+新年会	しんねんかい	Tiệc tân niên
+二次会	にじかい	Tăng 2 (tiệc tiếp theo)
+大会	たいかい	Đại hội
+マラソン	マラソン	Chạy Marathon
+コンテスト	コンテスト	Cuộc thi
+表	おもて	Mặt trước, bề mặt
+裏	うら	Mặt sau, bề trái
+返事	へんじ	Trả lời, hồi âm
+申し込み	もうしこみ	Sự đăng ký
+本当	ほんとう	Sự thật
+間違い	まちがい	Lỗi sai, nhầm lẫn
+傷	きず	Vết xước, vết thương
+ズボン	ズボン	Quần dài
+長さ	ながさ	Độ dài
+重さ	おもさ	Trọng lượng, cân nặng
+高さ	たかさ	Chiều cao
+大きさ	おおきさ	Kích thước, độ lớn
+～便	～びん	Chuyến bay số ~
+～号	～ごう	Tàu số ~
+～個	～こ	~ cái (đồ vật nhỏ)
+～本	～ほん	~ cái, chiếc (vật thon dài)
+～杯	～はい	~ cốc, chén, bát
+～キロ	～キロ	~ ki-lô-mét / ki-lô-gam
+～グラム	～グラム	~ gam
+～センチ	～センチ	~ xen-ti-mét
+～ミリ	～ミリ	~ mi-li-mét
+～以上	～いじょう	~ trở lên
+～以下	～いか	~ trở xuống
+さあ	さあ	Nào, chà (thán từ)
+どうでしょうか	どうでしょうか	Thế nào ạ?
+テスト	テスト	Bài kiểm tra
+成績	せいせき	Thành tích
+ところで	ところで	Nhân tiện đây
+いらっしゃいます	いらっしゃいます	Đến, ở, đi (kính ngữ)
+様子	ようす	Tình hình, dáng vẻ
+事件	じけん	Vụ án, sự việc
+オートバイ	オートバイ	Xe mô tô, xe máy
+爆弾	ばくだん	Quả bom
+積みます	つみます	Chất lên, xếp lên
+運転手	うんてんしゅ	Tài xế, người lái xe
+離れた	はなれた	Cách xa
+が	が	Nhưng
+急に	きゅうに	Đột nhiên
+動かします	うごかします	Khởi động, làm chuyển động
+一生懸命	いっしょうけんめい	Hết sức mình
+犯人	はんにん	Thủ phạm
+手に入れます	てにいれます	Lấy được, có được
+今でも	いまでも	Ngay cả bây giờ
+うわさします	うわさします	Đồn đại`,
+
+41: `いただきます	いただきます	Nhận (khiêm nhường ngữ của もらいます)
+くださいます	くださいます	Cho, tặng (kính ngữ của くれます)
+やります	やります	Cho, tặng (dùng với người dưới, động vật, cây)
+呼びます	よびます	Mời, gọi
+取り替えます	とりかえます	Đổi, thay thế
+親切にします	しんせつにします	Đối xử tốt bụng, tử tế
+かわいい	かわいい	Dễ thương, đáng yêu
+お祝い	おいわい	Quà mừng, sự chúc mừng
+お年玉	おとしだま	Tiền lì xì năm mới
+お見舞い	おみまい	Thăm người ốm
+興味	きょうみ	Hứng thú, quan tâm
+情報	じょうほう	Thông tin
+文法	ぶんぽう	Ngữ pháp
+発音	はつおん	Phát âm
+猿	さる	Con khỉ
+えさ	えさ	Thức ăn (cho động vật)
+おもちゃ	おもちゃ	Đồ chơi
+絵本	えほん	Sách tranh
+絵はがき	えはがき	Bưu thiếp có tranh
+ドライバー	ドライバー	Cái tua vít
+ハンカチ	ハンカチ	Khăn tay
+靴下	くつした	Tất, vớ
+手袋	てぶくろ	Găng tay
+指輪	ゆびわ	Nhẫn
+バッグ	バッグ	Túi xách
+祖父	そふ	Ông (của mình)
+祖母	そぼ	Bà (của mình)
+孫	まご	Cháu (của ông bà)
+おじ	おじ	Chú, bác, cậu (của mình)
+おじさん	おじさん	Chú, bác, cậu (của người khác)
+おば	おば	Cô, dì, bác gái (của mình)
+おばさん	おばさん	Cô, dì, bác gái (của người khác)
+おととし	おととし	Năm kia (2 năm trước)
+はあ	はあ	Vâng, dạ (thán từ)
+申し訳ありません	もうしわけありません	Tôi thành thật xin lỗi
+預かります	あずかります	Giữ hộ, trông hộ
+先日	せんじつ	Hôm trước
+助かります	たすかります	Được giúp đỡ, đỡ quá
+昔話	むかしばなし	Truyện cổ tích
+ある男	あるおとこ	Một người đàn ông nọ
+子どもたち	こどもたち	Bọn trẻ
+いじめます	いじめます	Bắt nạt
+亀	かめ	Con rùa
+助けます	たすけます	Cứu giúp
+お城	おしろ	Lâu đài
+お姫様	おひめさま	Công chúa
+楽しく	たのしく	Vui vẻ
+暮らします	くらします	Sinh sống
+陸	りく	Đất liền
+すると	すると	Thế rồi
+煙	けむり	Khói
+真っ白	まっしろ	Trắng xóa
+中身	なかみ	Bên trong, nội dung`,
+
+42: `包みます	つつみます	Bọc, gói
+沸かします	わかします	Đun sôi
+混ぜます	まぜます	Trộn, khuấy
+計算します	けいさんします	Tính toán
+厚い	あつい	Dày
+薄い	うすい	Mỏng
+弁護士	べんごし	Luật sư
+音楽家	おんがくか	Nhạc sĩ
+子どもたち	こどもたち	Trẻ em
+二人	ふたり	Hai người
+教育	きょういく	Giáo dục
+歴史	れきし	Lịch sử
+文化	ぶんか	Văn hóa
+社会	しゃかい	Xã hội
+法律	ほうりつ	Pháp luật
+戦争	せんそう	Chiến tranh
+平和	へいわ	Hòa bình
+目的	もくてき	Mục đích
+安全	あんぜん	An toàn
+論文	ろんぶん	Luận văn
+関係	かんけい	Quan hệ
+ミキサー	ミキサー	Máy xay sinh tố
+やかん	やかん	Ấm đun nước
+栓抜き	せんぬき	Cái mở nắp chai
+缶切り	かんきり	Cái mở đồ hộp
+缶詰	かんづめ	Đồ hộp
+風呂敷	ふろしき	Khăn gói đồ kiểu Nhật
+そろばん	そろばん	Bàn tính
+体温計	たいおんけい	Nhiệt kế đo thân nhiệt
+材料	ざいりょう	Nguyên liệu, vật liệu
+石	いし	Đá
+ピラミッド	ピラミッド	Kim tự tháp
+データ	データ	Dữ liệu
+ファイル	ファイル	Tập tài liệu (File)
+ある～	ある～	Một ~ nào đó
+一生懸命	いっしょうけんめい	Chăm chỉ, hết mình
+なぜ	なぜ	Tại sao
+国連	こくれん	Liên Hợp Quốc
+ローン	ローン	Tiền vay trả góp
+セット	セット	Bộ (set)
+あと	あと	Phần còn lại
+カップラーメン	カップラーメン	Mì ăn liền dạng cốc
+インスタントラーメン	インスタントラーメン	Mì ăn liền
+なべ	なべ	Cái nồi
+どんぶり	どんぶり	Bát tô
+食品	しょくひん	Thực phẩm
+調査	ちょうさ	Điều tra, khảo sát
+カップ	カップ	Cái cốc
+また	また	Lại, hơn nữa
+～の代わりに	～のかわりに	Thay cho ~
+どこででも	どこででも	Ở bất cứ đâu
+今では	いまでは	Ngày nay`,
+
+43: `増えます	ふえます	Tăng lên [輸出が]
+減ります	へります	Giảm xuống [輸出が]
+上がります	あがります	Tăng lên [値段が]
+下がります	さがります	Giảm xuống [値段が]
+切れます	きれます	Đứt, hết hạn [ひもが]
+取れます	とれます	Rơi ra, tuột ra [ボタンが]
+落ちます	おちます	Rơi xuống [荷物が]
+なくなります	なくなります	Hết, mất [ガソリンが]
+丈夫	じょうぶ	Bền, chắc chắn, khỏe mạnh
+変	へん	Kỳ lạ, bất thường
+幸せ	しあわせ	Hạnh phúc
+うまい	うまい	Ngon, giỏi
+まずい	まずい	Dở, không ngon
+つまらない	つまらない	Nhàm chán
+ガソリン	ガソリン	Xăng
+火	ひ	Lửa
+暖房	だんぼう	Hệ thống sưởi
+冷房	れいぼう	Điều hòa làm mát
+センス	センス	Khiếu thẩm mỹ, sự tinh tế
+今にも	いまにも	Sắp sửa, ngay lúc này
+わあ	わあ	Oa! (thán từ ngạc nhiên)
+会員	かいいん	Hội viên, thành viên
+適当	てきとう	Thích hợp, vừa phải
+年齢	ねんれい	Tuổi tác
+収入	しゅうにゅう	Thu nhập
+ぴったり	ぴったり	Vừa khít, chính xác
+そのうえ	そのうえ	Hơn nữa, thêm vào đó
+～と言います	～といいます	Tên là ~
+ばら	ばら	Hoa hồng
+ドライブ	ドライブ	Lái xe đi chơi`,
+
+44: `泣きます	なきます	Khóc
+笑います	わらいます	Cười
+乾きます	かわきます	Khô
+ぬれます	ぬれます	Bị ướt
+滑ります	すべります	Trượt, trơn
+起きます	おきます	Xảy ra [事故が]
+調節します	ちょうせつします	Điều chỉnh
+安全	あんぜん	An toàn
+丁寧	ていねい	Lịch sự, cẩn thận
+細かい	こまかい	Nhỏ, lẻ (tiền), chi tiết
+濃い	こい	Đậm (vị, màu)
+薄い	うすい	Nhạt (vị, màu)
+空気	くうき	Không khí
+涙	なみだ	Nước mắt
+和食	わしょく	Món ăn Nhật
+洋食	ようしょく	Món ăn Âu
+おかず	おかず	Thức ăn mặn (ăn với cơm)
+量	りょう	Lượng, số lượng
+～倍	～ばい	Gấp ~ lần
+半分	はんぶん	Một nửa
+シングル	シングル	Phòng đơn
+ツイン	ツイン	Phòng đôi
+洗濯物	せんたくもの	Quần áo giặt
+理由	りゆう	Lý do
+どうなさいますか	どうなさいますか	Anh/chị muốn làm thế nào ạ?
+カット	カット	Cắt tóc
+シャンプー	シャンプー	Gội đầu
+どういうふうになさいますか	どういうふうになさいますか	Anh/chị muốn cắt kiểu như thế nào?
+ショート	ショート	Tóc ngắn
+～みたいにしてください	～みたいにしてください	Hãy làm giống như ~
+これでよろしいでしょうか	これでよろしいでしょうか	Thế này đã được chưa ạ?
+どうもありがとうございました	どうもありがとうございました	Xin chân thành cảm ơn
+嫌がります	いやがります	Ghét, không thích
+また	また	Lại, hơn nữa
+順序	じゅんじょ	Trình tự, thứ tự
+表現	ひょうげん	Biểu hiện, cách diễn đạt
+例えば	たとえば	Ví dụ như
+別れます	わかれます	Chia tay, chia ly
+これら	これら	Những cái này
+縁起が悪い	えんぎがわるい	Xui xẻo, điềm gở`,
+
+45: `謝ります	あやまります	Xin lỗi
+あいます	あいます	Gặp phải [事故に]
+信じます	しんじます	Tin tưởng
+用意します	よういします	Chuẩn bị
+キャンセルします	キャンセルします	Hủy bỏ
+うまくいきます	うまくいきます	Tiến triển tốt đẹp
+保証書	ほしょうしょ	Giấy bảo hành
+領収書	りょうしゅうしょ	Hóa đơn, biên lai
+贈り物	おくりもの	Quà tặng
+まちがい電話	まちがいでんわ	Gọi nhầm số điện thoại
+キャンプ	キャンプ	Cắm trại
+係	かかり	Người phụ trách
+中止	ちゅうし	Hủy bỏ, đình chỉ
+点	てん	Điểm số
+レバー	レバー	Cần gạt
+～円札	～えんさつ	Tờ tiền giấy ~ yên
+ちゃんと	ちゃんと	Đàng hoàng, cẩn thận, đúng giờ
+急に	きゅうに	Đột nhiên
+楽しみにしています	たのしみにしています	Rất mong đợi
+以上です	いじょうです	Xin hết / Trên đây là tất cả
+係員	かかりいん	Nhân viên phụ trách
+コース	コース	Tuyến đường, khóa học
+スタート	スタート	Xuất phát
+～位	～い	Hạng ~, vị trí thứ ~
+優勝します	ゆうしょうします	Vô địch, đoạt giải nhất
+悩み	なやみ	Nỗi phiền muộn, lo âu
+目覚まし時計	めざましどけい	Đồng hồ báo thức
+眠ります	ねむります	Ngủ
+目が覚めます	めがさめます	Tỉnh giấc
+大学生	だいがくせい	Sinh viên đại học
+回答	かいとう	Câu trả lời, giải đáp
+鳴ります	なります	Reo, kêu (chuông)
+セットします	セットします	Cài đặt
+それでも	それでも	Dù vậy, thế nhưng`,
+
+46: `焼きます	やきます	Nướng, đốt
+渡します	わたします	Trao, đưa cho
+帰ってきます	かえってきます	Trở về
+出ます	でます	Xuất phát, rời bến [バスが]
+留守	るす	Vắng nhà
+宅配便	たくはいびん	Dịch vụ chuyển phát nhanh
+原因	げんいん	Nguyên nhân
+注射	ちゅうしゃ	Tiêm
+食欲	しょくよく	Sự thèm ăn
+パンフレット	パンフレット	Tờ rơi giới thiệu
+ステレオ	ステレオ	Dàn âm thanh nổi
+こちら	こちら	Phía này, tôi (lịch sự)
+～のところ	～のところ	Chỗ của ~
+ちょうど	ちょうど	Vừa đúng, đúng lúc
+たった今	たったいま	Vừa mới xong
+今いいでしょうか	いまいいでしょうか	Bây giờ có tiện không ạ?
+ガスサービスセンター	ガスサービスセンター	Trung tâm dịch vụ gas
+ガスレンジ	ガスレンジ	Bếp ga
+具合	ぐあい	Tình trạng, sức khỏe
+申し訳ございません	もうしわけございません	Tôi thành thật xin lỗi (kính ngữ)
+どちら様でしょうか	どちらさまでしょうか	Xin hỏi ai đấy ạ?
+お待たせしました	おまたせしました	Xin lỗi đã để quý khách phải đợi
+向かいます	むかいます	Hướng tới, đi tới
+お待たせいたしました	おまたせいたしました	Xin lỗi đã để quý khách đợi lâu (kính ngữ)
+知識	ちしき	Kiến thức
+宝庫	ほうこ	Kho báu
+手に入ります	てにはいります	Có được, lấy được
+システム	システム	Hệ thống
+例えば	たとえば	Ví dụ như
+キーワード	キーワード	Từ khóa
+一部分	いちぶぶん	Một bộ phận, một phần
+入力します	にゅうりょくします	Nhập dữ liệu
+秒	びょう	Giây
+本	ほん	Sách`,
+
+47: `集まります	あつまります	Tập trung [人が]
+別れます	わかれます	Chia tay [人が]
+長生きします	ながいきします	Sống lâu
+します	します	Có (tiếng, mùi, vị) [音・声が]
+さします	さします	Che (ô) [かさを]
+ひどい	ひどい	Tệ hại, khủng khiếp
+怖い	こわい	Sợ hãi
+天気予報	てんきよほう	Dự báo thời tiết
+発表	はっぴょう	Công bố, phát biểu
+実験	じっけん	Thí nghiệm
+人口	じんこう	Dân số
+におい	におい	Mùi hương, mùi vị
+科学	かがく	Khoa học
+医学	いがく	Y học
+文学	ぶんがく	Văn học
+パトカー	パトカー	Xe cảnh sát tuần tra
+救急車	きゅうきゅうしゃ	Xe cứu thương
+賛成	さんせい	Tán thành, đồng ý
+反対	はんたい	Phản đối
+男性	だんせい	Nam giới
+女性	じょせい	Nữ giới
+どうも	どうも	Hình như, có vẻ như
+～によると	～によると	Theo như ~
+恋人	こいびと	Người yêu
+婚約します	こんやくします	Đính hôn
+相手	あいて	Đối phương, bạn đời
+知り合います	しりあいます	Quen biết
+平均寿命	へいきんじゅみょう	Tuổi thọ trung bình
+比べます	くらべます	So sánh
+博士	はかせ	Tiến sĩ
+脳	のう	Não bộ
+ホルモン	ホルモン	Hoóc-môn
+化粧品	けしょうひん	Mỹ phẩm
+調べ	しらべ	Sự điều tra, khảo sát
+化粧	けしょう	Trang điểm`,
+
+48: `おろします	おろします	Hạ xuống, dỡ xuống
+届けます	とどけます	Gửi đến, giao đến
+世話をします	せわをします	Chăm sóc
+いや	いや	Không thích, khó chịu
+きびしい	きびしい	Nghiêm khắc
+塾	じゅく	Lớp học thêm
+スケジュール	スケジュール	Lịch trình
+生徒	せいと	Học sinh
+者	もの	Người (khiêm nhường ngữ)
+入管	にゅうかん	Cục quản lý xuất nhập cảnh
+再入国ビザ	さいにゅうこくビザ	Visa tái nhập cảnh
+自由に	じゆうに	Tự do
+～間	～かん	Trong khoảng ~ (thời gian)
+いいことですね	いいことですね	Hay quá nhỉ / Tốt quá nhỉ
+お忙しいですか	おいそがしいですか	Anh/chị có bận không ạ?
+久しぶり	ひさしぶり	Lâu rồi không gặp
+営業	えいぎょう	Kinh doanh
+それまでに	それまでに	Trước lúc đó
+かまいません	かまいません	Không sao đâu, không vấn đề gì
+楽しみます	たのしみます	Tận hưởng, vui chơi
+もともと	もともと	Vốn dĩ, ban đầu
+～世紀	～せいき	Thế kỷ ~
+代わり	かわり	Sự thay thế
+スピード	スピード	Tốc độ
+競走します	きょうそうします	Chạy đua
+サーカス	サーカス	Rạp xiếc
+芸	げい	Tài nghệ, tiết mục biểu diễn
+美しい	うつくしい	Đẹp
+姿	すがた	Dáng vẻ, hình dáng
+心	こころ	Trái tim, tâm hồn
+とらえます	とらえます	Nắm bắt, thu hút
+～にとって	～にとって	Đối với ~`,
+
+49: `利用します	りようします	Sử dụng
+勤めます	つとめます	Làm việc tại [会社に]
+掛けます	かけます	Ngồi [いすに]
+過ごします	すごします	Trải qua, sinh hoạt
+いらっしゃいます	いらっしゃいます	Đi, đến, ở (kính ngữ)
+召し上がります	めしあがります	Ăn, uống (kính ngữ)
+おっしゃいます	おっしゃいます	Nói (kính ngữ)
+なさいます	なさいます	Làm (kính ngữ)
+ご覧になります	ごらんになります	Xem, nhìn (kính ngữ)
+ご存じです	ごぞんじです	Biết (kính ngữ)
+挨拶	あいさつ	Chào hỏi
+灰皿	はいざら	Gạt tàn thuốc
+旅館	りょかん	Lữ quán (nhà trọ kiểu Nhật)
+会場	かいじょう	Hội trường
+バス停	バスてい	Trạm xe buýt
+貿易	ぼうえき	Thương mại, mậu dịch
+～様	～さま	Ông/bà/ngài ~ (kính ngữ)
+帰りに	かえりに	Trên đường về
+たまに	たまに	Thỉnh thoảng
+ちっとも	ちっとも	Chút nào cũng không (+ phủ định)
+遠慮なく	えんりょなく	Đừng khách sáo, tự nhiên
+～年～組	～ねん～くみ	Lớp ~ khối ~
+では	では	Vậy thì
+出します	だします	Bị sốt [熱を]
+よろしくお伝えください	よろしくおつたえください	Cho tôi gửi lời hỏi thăm
+失礼いたします	しつれいいいたします	Tôi xin phép (kính ngữ)
+講師	こうし	Giảng viên
+多くの	おおくの	Nhiều
+作品	さくひん	Tác phẩm
+受賞します	じゅしょうします	Nhận giải thưởng
+世界的に	せかいてきに	Mang tính thế giới
+作家	さっか	Tác giả, nhà văn
+～でいらっしゃいます	～でいらっしゃいます	Là ~ (kính ngữ của です)
+長男	ちょうなん	Con trai trưởng
+障害	しょうがい	Khuyết tật
+お持ちです	おもちです	Có, mang (kính ngữ)
+作曲	さっきょく	Sáng tác nhạc
+活動	かつどう	Hoạt động
+それでは	それでは	Vậy thì`,
+
+50: `参ります	まいります	Đi, đến (khiêm nhường ngữ)
+おります	おります	Ở (khiêm nhường ngữ)
+いただきます	いただきます	Ăn, uống, nhận (khiêm nhường ngữ)
+申します	もうします	Nói, tên là (khiêm nhường ngữ)
+いたします	いたします	Làm (khiêm nhường ngữ)
+拝見します	はいけんします	Xem, nhìn (khiêm nhường ngữ)
+存じます	ぞんじます	Biết (khiêm nhường ngữ)
+伺います	うかがいます	Hỏi, nghe, đến thăm (khiêm nhường ngữ)
+お目にかかります	おめにかかります	Gặp (khiêm nhường ngữ)
+ございます	ございます	Có (lịch sự của あります)
+～でございます	～でございます	Là ~ (lịch sự của です)
+わたくし	わたくし	Tôi (khiêm nhường ngữ)
+ガイド	ガイド	Hướng dẫn viên
+お宅	おたく	Nhà của anh/chị (kính ngữ)
+郊外	こうがい	Ngoại ô
+アルバム	アルバム	Album ảnh
+再来週	さらいしゅう	Tuần sau nữa
+再来月	さらいげつ	Tháng sau nữa
+再来年	さらいねん	Năm sau nữa
+半年	はんとし	Nửa năm
+最初に	さいしょに	Đầu tiên
+最後に	さいごに	Cuối cùng
+ただ今	ただいま	Bây giờ, ngay lúc này
+江戸東京博物館	えどとうきょうはくぶつかん	Bảo tàng Edo-Tokyo
+緊張します	きんちょうします	Căng thẳng, hồi hộp
+放送します	ほうそうします	Phát sóng
+撮ります	とります	Quay phim [ビデオを]
+賞金	しょうきん	Tiền thưởng
+自然	しぜん	Thiên nhiên
+きりん	きりん	Hươu cao cổ
+象	ぞう	Con voi
+ころ	ころ	Thời, lúc
+かないます	かないます	Trở thành hiện thực [夢が]
+一言よろしいでしょうか	ひとことよろしいでしょうか	Tôi xin phép nói một lời được không ạ?
+ご協力	ごきょうりょく	Sự hợp tác
+心から	こころから	Từ tận đáy lòng
+感謝いたします	かんしゃいたします	Xin chân thành cảm ơn
+お礼	おれい	Lời cảm ơn, quà cảm ơn
+拝啓	はいけい	Kính gửi (mở đầu thư)
+美しい	うつくしい	Đẹp
+お元気でいらっしゃいますか	おげんきでいらっしゃいますか	Anh/chị có khỏe không ạ?
+迷惑をかけます	めいわくをかけます	Làm phiền
+生かします	いかします	Phát huy, tận dụng
+お城	おしろ	Lâu đài
+敬具	けいぐ	Kính thư (kết thúc thư)`
+};
+
+// ==================================================
+// 2. BIẾN TRẠNG THÁI & KHỞI TẠO MÀN HÌNH CHỌN BÀI
+// ==================================================
+let selectedLessons = new Set([1]);  // Mặc định chọn bài 1
+let selectedQuestionCount = 30;      // Mặc định 30 câu (0 = All)
+
+let allPoolData = [];
+let quizData = [];
+let currentPos = 0;
+let totalScore = 0;
+let timerId = null;
+let locked = false;
+
+let wrongQuestions = [];
+let reviewQueue = [];
+let quizPhase = "main";
+
+function getLessonWords(lessonNum) {
+    const raw = LESSONS_DATA[lessonNum];
+    if (!raw || !raw.trim()) return [];
+    return raw.trim().split(/\r?\n/).filter(line => line.trim().split(/\t+|\s{2,}/).length >= 3);
+}
+
+function initSetupScreen() {
+    const grid = document.getElementById('lesson-grid');
+    grid.innerHTML = '';
+
+    for (let i = 1; i <= 50; i++) {
+        const wordLines = getLessonWords(i);
+        const div = document.createElement('div');
+        div.className = 'lesson-item' + (selectedLessons.has(i) ? ' selected' : '');
+        div.innerHTML = `<span>Bài ${i}</span><span class="word-count-sub">(${wordLines.length} từ)</span>`;
+        div.dataset.lesson = i;
+        div.onclick = () => toggleLesson(i, div);
+        grid.appendChild(div);
+    }
+    updateSelectedInfo();
+}
+
+function toggleLesson(lessonNum, el) {
+    if (selectedLessons.has(lessonNum)) {
+        selectedLessons.delete(lessonNum);
+        el.classList.remove('selected');
+    } else {
+        selectedLessons.add(lessonNum);
+        el.classList.add('selected');
+    }
+    updateSelectedInfo();
+}
+
+function selectRangeLessons(start, end) {
+    selectedLessons.clear();
+    document.querySelectorAll('.lesson-item').forEach(el => {
+        const num = Number(el.dataset.lesson);
+        if (num >= start && num <= end) {
+            selectedLessons.add(num);
+            el.classList.add('selected');
+        } else {
+            el.classList.remove('selected');
+        }
+    });
+    updateSelectedInfo();
+}
+
+function clearAllLessons() {
+    selectedLessons.clear();
+    document.querySelectorAll('.lesson-item').forEach(el => {
+        el.classList.remove('selected');
+    });
+    updateSelectedInfo();
+}
+
+function updateSelectedInfo() {
+    const count = selectedLessons.size;
+    let totalWords = 0;
+    selectedLessons.forEach(num => {
+        totalWords += getLessonWords(num).length;
+    });
+    document.getElementById('selected-info').innerText =
+        count === 50
+            ? `Đã chọn: Tất cả (50 bài - ${totalWords} từ)`
+            : `Đã chọn: ${count} bài (${totalWords} từ)`;
+}
+
+function selectCount(count, btnEl) {
+    selectedQuestionCount = count;
+    document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+}
+
+function backToSetup() {
+    clearInterval(timerId);
+    document.getElementById('quiz-ui').style.display = 'none';
+    document.getElementById('result-screen').style.display = 'none';
+    document.getElementById('setup-screen').style.display = 'block';
+}
+
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// ==================================================
+// 3. KHỞI TẠO BÀI THI THEO BÀI ĐÃ CHỌN & SỐ LƯỢNG CÂU
+// ==================================================
+function startQuiz() {
+    if (selectedLessons.size === 0) {
+        alert("Vui lòng chọn ít nhất 1 bài học!");
+        return;
+    }
+
+    clearInterval(timerId);
+    const isShuffle = document.getElementById('shuffle-toggle').checked;
+    const sortedLessons = Array.from(selectedLessons).sort((a, b) => a - b);
+
+    let combinedList = [];
+    let globalIdx = 0;
+
+    sortedLessons.forEach(lessonNum => {
+        const raw = LESSONS_DATA[lessonNum];
+        if (!raw || !raw.trim()) return;
+
+        raw.trim().split(/\r?\n/).forEach(line => {
+            const parts = line.trim().split(/\t+|\s{2,}/);
+            if (parts.length < 3) return;
+
+            const [k, h, v] = parts;
+            const cleanK = k.trim();
+            const cleanH = h.trim();
+            const cleanV = v.trim();
+
+            combinedList.push({
+                id: globalIdx++,
+                lesson: lessonNum,
+                k: cleanK,
+                h: cleanH,
+                v: cleanV,
+                isPureKana: cleanK === cleanH,
+                jpDisplay: cleanK === cleanH ? cleanK : `${cleanK}（${cleanH}）`
+            });
+        });
+    });
+
+    if (combinedList.length === 0) {
+        alert("Các bài bạn chọn hiện chưa có dữ liệu từ vựng!");
+        return;
+    }
+
+    allPoolData = [...combinedList];
+
+    let workingList = isShuffle ? shuffleArray(combinedList) : combinedList;
+
+    if (selectedQuestionCount > 0 && workingList.length > selectedQuestionCount) {
+        workingList = workingList.slice(0, selectedQuestionCount);
+    }
+
+    const total = workingList.length;
+    const vnToJpCount = Math.round(total * 0.7);
+    const indices = shuffleArray(workingList.map((_, i) => i));
+    const vnToJpSet = new Set(indices.slice(0, vnToJpCount));
+
+    quizData = workingList.map((item, idx) => ({
+        ...item,
+        mode: vnToJpSet.has(idx) ? "vn2jp" : "jp2vn"
+    }));
+
+    const titleEl = document.getElementById('quiz-title');
+    if (sortedLessons.length === 50) {
+        titleEl.innerText = `Tổng hợp N5 + N4 (Bài 1 ~ 50)`;
+    } else if (sortedLessons.length === 1) {
+        titleEl.innerText = `第${sortedLessons[0]}課 語彙`;
+    } else if (sortedLessons.length <= 6) {
+        titleEl.innerText = `Ôn tập: Bài ${sortedLessons.join(', ')}`;
+    } else {
+        titleEl.innerText = `Ôn tập ${sortedLessons.length} bài (Bài ${sortedLessons[0]} ~ ${sortedLessons[sortedLessons.length - 1]})`;
+    }
+
+    currentPos = 0;
+    totalScore = 0;
+    wrongQuestions = [];
+    reviewQueue = [];
+    quizPhase = "main";
+
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('result-screen').style.display = 'none';
+    document.getElementById('quiz-ui').style.display = 'block';
+
+    render();
+}
+
+// ==================================================
+// 4. TẠO ĐÁP ÁN TRẮC NGHIỆM
+// ==================================================
+function generateOptions(item) {
+    const sourcePool = allPoolData.length >= 4 ? allPoolData : quizData;
+
+    if (item.mode === "jp2vn") {
+        let pool = [...new Set(sourcePool.map(x => x.v))].filter(v => v && v !== item.v);
+        pool = shuffleArray(pool);
+        return shuffleArray([...pool.slice(0, 3), item.v]);
+    }
+
+    const endingMatch = item.h.match(/(します|ます|いい|わるい|い|な)$/);
+    const ending = endingMatch ? endingMatch[1] : "";
+
+    let otherItems = sourcePool.filter(x => x.id !== item.id && x.k !== item.k);
+    let distractors = [];
+
+    if (ending) {
+        const sameEnding = shuffleArray(otherItems.filter(x => x.h.endsWith(ending)));
+        distractors.push(...sameEnding.slice(0, 3));
+    }
+
+    if (distractors.length < 3) {
+        const usedIds = new Set(distractors.map(x => x.id));
+        const remaining = shuffleArray(otherItems.filter(x => !usedIds.has(x.id)));
+        distractors.push(...remaining.slice(0, 3 - distractors.length));
+    }
+
+    return shuffleArray([...distractors.slice(0, 3), item]);
+}
+
+// ==================================================
+// 5. HIỂN THỊ CÂU HỎI
+// ==================================================
+function render() {
+    locked = false;
+
+    const activeData = quizPhase === "review" ? reviewQueue : quizData;
+    const item = activeData[currentPos];
+
+    document.getElementById('q-counter').innerText = `${currentPos + 1} / ${activeData.length}`;
+    document.getElementById('current-lesson-tag').innerText = `Bài ${item.lesson}`;
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('timer-fill').style.width = '100%';
+
+    const displayEl = document.getElementById('display-word');
+    const insEl = document.getElementById('q-instruction');
+    const badgeEl = document.getElementById('q-type-badge');
+    const box = document.getElementById('options-box');
+    box.innerHTML = '';
+
+    const options = generateOptions(item);
+
+    if (item.mode === "jp2vn") {
+        badgeEl.innerText = "Nhật → Việt";
+        badgeEl.style.background = "#e3f2fd";
+        badgeEl.style.color = "#0d47a1";
+
+        insEl.innerText = "次の言葉の意味として最もよいものを1つ選びなさい。";
+
+        displayEl.className = "target-word jp-prompt";
+        if (item.isPureKana) {
+            displayEl.innerHTML = `${item.k}`;
+        } else {
+            displayEl.innerHTML = `${item.k}<span class="hira-sub">（${item.h}）</span>`;
+        }
+
+        options.forEach((optText, i) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.setAttribute('data-index', i + 1);
+            div.setAttribute('data-value', optText);
+            div.innerText = optText;
+            div.onclick = () => check(optText, item.v);
+            box.appendChild(div);
+        });
+
+    } else {
+        badgeEl.innerText = "Việt → Nhật";
+        badgeEl.style.background = "#fff3e0";
+        badgeEl.style.color = "#e65100";
+
+        insEl.innerText = "次の意味を表す日本語として最もよいものを1つ選びなさい。";
+
+        displayEl.className = "target-word vn-prompt";
+        displayEl.innerText = item.v;
+
+        options.forEach((optItem, i) => {
+            const div = document.createElement('div');
+            div.className = 'option jp-font';
+            div.setAttribute('data-index', i + 1);
+            div.setAttribute('data-value', optItem.id);
+
+            if (optItem.isPureKana) {
+                div.innerHTML = `<div class="jp-opt-text"><span>${optItem.k}</span></div>`;
+            } else {
+                div.innerHTML = `
+                    <div class="jp-opt-text">
+                        <span>${optItem.k}</span>
+                        <span class="jp-opt-hira">${optItem.h}</span>
+                    </div>`;
+            }
+
+            div.onclick = () => check(optItem.id, item.id);
+            box.appendChild(div);
+        });
+    }
+
+    startTimer();
+}
+
+// ==================================================
+// 6. ĐỒNG HỒ ĐẾM NGƯỢC
+// ==================================================
+function startTimer() {
+    let w = 100;
+    const fill = document.getElementById('timer-fill');
+
+    clearInterval(timerId);
+
+    timerId = setInterval(() => {
+        w -= 0.7;
+        fill.style.width = Math.max(0, w) + '%';
+
+        if (w <= 0) {
+            clearInterval(timerId);
+            if (!locked) {
+                const activeData = quizPhase === "review" ? reviewQueue : quizData;
+                const item = activeData[currentPos];
+                const correctVal = item.mode === "jp2vn" ? item.v : item.id;
+                check("__TIMEOUT__", correctVal);
+            }
+        }
+    }, 100);
+}
+
+// ==================================================
+// 7. KIỂM TRA ĐÁP ÁN & PHÁT ÂM THANH
+// ==================================================
+function check(sel, cor) {
+    if (locked) return;
+    locked = true;
+    clearInterval(timerId);
+
+    const isCorrect = String(sel) === String(cor);
+    const activeData = quizPhase === "review" ? reviewQueue : quizData;
+    const item = activeData[currentPos];
+
+    playSound(isCorrect ? "correct" : "wrong");
+
+    document.querySelectorAll('.option').forEach(el => {
+        const val = el.getAttribute('data-value');
+        if (val === String(cor)) {
+            el.classList.add('correct');
+        }
+        if (sel !== "__TIMEOUT__" && val === String(sel) && !isCorrect) {
+            el.classList.add('wrong');
+        }
+        el.style.pointerEvents = 'none';
+    });
+
+    if (quizPhase === "main") {
+        if (isCorrect) {
+            totalScore++;
+        } else if (!wrongQuestions.some(q => q.id === item.id)) {
+            wrongQuestions.push(item);
+        }
+    } else {
+        if (isCorrect) {
+            wrongQuestions = wrongQuestions.filter(q => q.id !== item.id);
+        }
+    }
+
+    document.getElementById('feedback').style.display = 'block';
+    document.getElementById('status-text').innerText = isCorrect
+        ? `● 正解 (Đúng) - [Bài ${item.lesson}]`
+        : sel === "__TIMEOUT__"
+            ? `⌛ TIME UP (Hết giờ) - [Bài ${item.lesson}]`
+            : `× 不正解 (Sai) - [Bài ${item.lesson}]`;
+
+    document.getElementById('status-text').style.color = isCorrect ? "var(--success)" : "var(--accent)";
+    document.getElementById('correct-info').innerText = item.jpDisplay;
+    document.getElementById('vn-mean').innerText = item.v;
+
+    setTimeout(() => {
+        currentPos++;
+        if (currentPos < activeData.length) {
+            render();
+        } else {
+            showFinal();
+        }
+    }, 1600);
+}
+
+// ==================================================
+// 8. MÀN HÌNH KẾT QUẢ & ÔN TẬP CÂU SAI
+// ==================================================
+function showFinal() {
+    clearInterval(timerId);
+
+    document.getElementById('quiz-ui').style.display = 'none';
+    document.getElementById('result-screen').style.display = 'block';
+
+    const title = document.getElementById('result-title');
+    const score = document.getElementById('final-score');
+    const summary = document.getElementById('result-summary');
+    const retryBtn = document.getElementById('retry-wrong-btn');
+
+    if (quizPhase === "main") {
+        title.innerText = "【試験終了】 KẾT QUẢ";
+        score.innerText = `${totalScore} / ${quizData.length}`;
+
+        const wrongCount = wrongQuestions.length;
+        const percentage = Math.round((totalScore / quizData.length) * 100);
+
+        summary.innerHTML = `
+            <div style="color:#00b894;font-weight:bold;">
+                ✓ Số từ vựng trả lời đúng: ${totalScore}
+            </div>
+            <div style="color:#d63031;font-weight:bold;">
+                ✗ Số từ vựng cần ôn lại: ${wrongCount}
+            </div>
+            <div>
+                Tỷ lệ chính xác: ${percentage}%
+            </div>
+        `;
+    } else {
+        title.innerText = wrongQuestions.length === 0
+            ? "【復習完了】 HOÀN TẤT ÔN TẬP"
+            : "【復習結果】 KẾT QUẢ ÔN TẬP";
+
+        score.innerText = wrongQuestions.length === 0 ? "100%" : `Còn ${wrongQuestions.length} từ`;
+
+        if (wrongQuestions.length === 0) {
+            summary.innerHTML = `
+                <div style="color:#00b894;font-weight:bold;">
+                    🎉 Tuyệt vời! Bạn đã thuộc hết các từ sai!
+                </div>
+            `;
+        } else {
+            summary.innerHTML = `
+                <div style="color:#d63031;font-weight:bold;">
+                    Vẫn còn ${wrongQuestions.length} từ chưa nhớ.
+                </div>
+                <div>Bấm nút bên dưới để ôn tiếp nhé!</div>
+            `;
+        }
+    }
+
+    if (wrongQuestions.length > 0) {
+        retryBtn.style.display = 'block';
+        retryBtn.innerText = quizPhase === "main"
+            ? `LÀM LẠI ${wrongQuestions.length} CÂU SAI`
+            : `ÔN LẠI ${wrongQuestions.length} TỪ CÒN SAI`;
+    } else {
+        retryBtn.style.display = 'none';
+    }
+}
+
+function startReview() {
+    if (wrongQuestions.length === 0) return;
+
+    quizPhase = "review";
+    reviewQueue = [...wrongQuestions];
+
+    if (document.getElementById('shuffle-toggle').checked) {
+        reviewQueue = shuffleArray(reviewQueue);
+    }
+
+    currentPos = 0;
+
+    document.getElementById('quiz-ui').style.display = 'block';
+    document.getElementById('result-screen').style.display = 'none';
+
+    render();
+}
+
+// Khởi chạy màn hình chọn bài ban đầu
+initSetupScreen();
+</script>
+</body>
+</html>
